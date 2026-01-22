@@ -16,7 +16,10 @@ let selectedFile = null;
 let convertedPdfBlob = null;
 
 // Event Listeners
-browseBtn.addEventListener('click', () => fileInput.click());
+browseBtn.addEventListener('click', (e) => {
+    e.stopPropagation(); // Prevent event from bubbling to uploadZone
+    fileInput.click();
+});
 fileInput.addEventListener('change', handleFileSelect);
 removeBtn.addEventListener('click', resetUploader);
 convertBtn.addEventListener('click', convertToPDF);
