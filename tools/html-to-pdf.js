@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Event Listeners
     htmlInput.addEventListener('input', updatePreview);
-    
+
     clearBtn.addEventListener('click', () => {
         htmlInput.value = '';
         updatePreview();
@@ -29,42 +29,62 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function generatePDF() {
-        const content = htmlInput.value;
-        if (!content.trim()) {
+        // Use the content from the iframe to ensure we capture the rendered state (styles, etc.)
+        const iframeDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
+
+        if (!iframeDoc || !iframeDoc.body || iframeDoc.body.innerHTML.trim() === '') {
             alert('Please enter some HTML content first.');
             return;
         }
 
-        // Create a temporary container for the PDF generation
-        // We put it in the DOM but hidden from view, so it renders styles
-        // However, html2pdf needs it to be visible or at least rendered.
-        // A common trick is to put it in a container that is absolute positioned off-screen.
-        const container = document.createElement('div');
-        container.innerHTML = content;
-        container.style.width = '100%'; 
-        // We might want to set a fixed width to simulate A4 if needed, but let's let html2pdf handle it.
-        // To ensure styles load, if the user has <link> or <style> in their HTML, it works best if attached to body.
-        
-        // We'll wrap it in a dedicated print container
+        // Create a temporary container for PDF generation
         const printArea = document.createElement('div');
         printArea.style.position = 'fixed';
-        printArea.style.left = '-9999px';
+        printArea.style.left = '-10000px';
         printArea.style.top = '0';
-        printArea.style.width = '800px'; // Approx A4 width in pixels at standard DPI
+        printArea.style.zIndex = '-1';
+
+        // Set width based on paper size to ensure correct reflow
+        // A4 is roughly 210mm wide. At 96 DPI, that's ~794px.
+        // We set a fixed width to ensure the layout matches the "paper" feel
+        const paperWidth = paperSizeData.value === 'letter' ? '816px' : '794px'; // Letter is 8.5in (~816px)
+        printArea.style.width = paperWidth;
+
         printArea.style.background = 'white';
-        printArea.style.color = 'black'; // Force black text on white background by default
-        printArea.appendChild(container);
+        printArea.style.color = 'black';
+
+        // clone styles from the iframe head
+        const styles = iframeDoc.querySelectorAll('style, link[rel="stylesheet"]');
+        styles.forEach(style => {
+            printArea.appendChild(style.cloneNode(true));
+        });
+
+        // clone the body content
+        const bodyContent = document.createElement('div');
+        bodyContent.innerHTML = iframeDoc.body.innerHTML;
+        // Copy inline styles from body if any
+        if (iframeDoc.body.getAttribute('style')) {
+            bodyContent.setAttribute('style', iframeDoc.body.getAttribute('style'));
+        }
+        printArea.appendChild(bodyContent);
+
         document.body.appendChild(printArea);
 
         const opt = {
-            margin:       10, // mm
-            filename:     filenameInput.value || 'document.pdf',
-            image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2, logging: false, useCORS: true },
-            jsPDF:        { 
-                unit: 'mm', 
-                format: paperSizeData.value, 
-                orientation: orientationData.value 
+            margin: 10, // mm
+            filename: filenameInput.value || 'document.pdf',
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: {
+                scale: 2,
+                logging: false,
+                useCORS: true,
+                letterRendering: true,
+                scrollY: 0
+            },
+            jsPDF: {
+                unit: 'mm',
+                format: paperSizeData.value,
+                orientation: orientationData.value
             }
         };
 
@@ -73,15 +93,17 @@ document.addEventListener('DOMContentLoaded', () => {
         generateBtn.innerHTML = 'Generating...';
         generateBtn.disabled = true;
 
-        html2pdf().set(opt).from(container).save().then(() => {
+        html2pdf().set(opt).from(printArea).save().then(() => {
             // Cleanup
             document.body.removeChild(printArea);
             generateBtn.innerHTML = originalText;
             generateBtn.disabled = false;
         }).catch(err => {
             console.error('PDF Generation Error:', err);
-            alert('Error generating PDF. Please check your HTML code.');
-            document.body.removeChild(printArea);
+            alert('Error generating PDF. Please check console for details.');
+            if (document.body.contains(printArea)) {
+                document.body.removeChild(printArea);
+            }
             generateBtn.innerHTML = originalText;
             generateBtn.disabled = false;
         });
