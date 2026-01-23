@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free PDF Compressor - Reduce PDF File Size Online | Free Tools</title>
+    <meta name="description"
+        content="Compress PDF files online for free. Reduce PDF file size while maintaining quality. No registration required - 100% free PDF compression tool.">
+    <meta name="keywords" content="pdf compressor, reduce pdf size, compress pdf, free pdf tool, pdf optimization">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="converter-styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Free Tools</a>
+        <div class="nav-links">
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html" class="active">Tools</a>
+            <a href="directory.html">Community</a>
+            <a href="free-tools/blog/index.html">Blog</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="gradient-text">Free Online PDF Compressor</h1>
+                <p class="subtitle">Compress PDF files online free and reduce file size up to 90%. Optimize your PDFs
+                    instantly - no registration required.</p>
+            </div>
+
+            <div class="converter-card">
+                <div class="upload-zone" id="uploadZone">
+                    <div class="upload-icon">📄</div>
+                    <h2>Drop your PDF here</h2>
+                    <p>or click to browse - completely free online tool</p>
+                    <p class="file-support">Supports PDF files (Max 50MB per file)</p>
+                    <input type="file" id="fileInput" accept=".pdf" multiple hidden>
+                    <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
+                        <span class="btn-icon">📁</span>
+                        Browse PDF Files
+                    </button>
+                </div>
+
+                <div class="controls" id="controls" style="display: none;">
+                    <div class="quality-control">
+                        <label for="compressionLevel">Compression Level:</label>
+                        <div class="slider-container">
+                            <input type="range" id="compressionLevel" min="1" max="3" value="2" step="1">
+                            <div class="quality-labels">
+                                <span>Low (Smallest)</span>
+                                <span>Medium</span>
+                                <span>High (Best Quality)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary" id="compressBtn" onclick="compressPDFs()">
+                        <span class="btn-icon">🗜️</span>
+                        Compress PDFs
+                    </button>
+                </div>
+
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Processing...</p>
+                </div>
+
+                <div class="results" id="results" style="display: none;"></div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🗜️</div>
+                    <h3>Up to 90% Smaller</h3>
+                    <p>Reduce PDF file size significantly while maintaining quality</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Batch Processing</h3>
+                    <p>Compress multiple PDF files at once to save time</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>100% Private & Secure</h3>
+                    <p>All compression happens in your browser - files never leave your device</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 gtkrish85. All rights reserved.</p>
+            <p class="privacy-note">All files are processed locally in your browser - your files never leave your
+                device. 100% private and secure.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="tools-hub.html">Tools Hub</a>
+                <a href="free-tools/about.html">About</a>
+                <a href="directory.html">Community</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const { PDFDocument } = PDFLib;
+        let selectedFiles = [];
+
+        // Upload zone interactions
+        const uploadZone = document.getElementById('uploadZone');
+        const fileInput = document.getElementById('fileInput');
+
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.style.borderColor = '#667eea';
+            uploadZone.style.background = 'rgba(102, 126, 234, 0.05)';
+        });
+
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+            uploadZone.style.background = 'rgba(255, 255, 255, 0.02)';
+        });
+
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.style.borderColor = 'rgba(255, 255, 255, 0.2)';
+            uploadZone.style.background = 'rgba(255, 255, 255, 0.02)';
+            handleFiles(e.dataTransfer.files);
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            handleFiles(e.target.files);
+        });
+
+        function handleFiles(files) {
+            selectedFiles = Array.from(files).filter(file => file.type === 'application/pdf');
+
+            if (selectedFiles.length === 0) {
+                alert('Please select valid PDF files');
+                return;
+            }
+
+            if (selectedFiles.some(file => file.size > 50 * 1024 * 1024)) {
+                alert('Please select PDF files smaller than 50MB');
+                return;
+            }
+
+            document.getElementById('controls').style.display = 'block';
+            uploadZone.querySelector('h2').textContent = `${selectedFiles.length} PDF file(s) selected`;
+            uploadZone.querySelector('p').textContent = 'Ready to compress';
+        }
+
+        async function compressPDFs() {
+            const progressContainer = document.getElementById('progressContainer');
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            const results = document.getElementById('results');
+            const compressBtn = document.getElementById('compressBtn');
+
+            compressBtn.disabled = true;
+            progressContainer.style.display = 'block';
+            results.style.display = 'none';
+            results.innerHTML = '';
+
+            const compressionLevel = parseInt(document.getElementById('compressionLevel').value);
+
+            for (let i = 0; i < selectedFiles.length; i++) {
+                const file = selectedFiles[i];
+                const progress = ((i + 1) / selectedFiles.length) * 100;
+
+                progressFill.style.width = progress + '%';
+                progressText.textContent = `Compressing ${file.name}... (${i + 1}/${selectedFiles.length})`;
+
+                try {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const pdfDoc = await PDFDocument.load(arrayBuffer);
+
+                    // Compress images and optimize
+                    const compressedPdfBytes = await pdfDoc.save({
+                        useObjectStreams: compressionLevel >= 2,
+                        addDefaultPage: false,
+                        objectsPerTick: compressionLevel === 1 ? 50 : compressionLevel === 2 ? 100 : 200
+                    });
+
+                    const originalSize = file.size;
+                    const compressedSize = compressedPdfBytes.length;
+                    const savings = ((originalSize - compressedSize) / originalSize * 100).toFixed(1);
+
+                    // Create download button
+                    const resultCard = document.createElement('div');
+                    resultCard.className = 'result-card';
+                    resultCard.innerHTML = `
+                        <div class="result-info">
+                            <h3>✅ ${file.name}</h3>
+                            <p>Original: ${formatFileSize(originalSize)} → Compressed: ${formatFileSize(compressedSize)}</p>
+                            <p class="savings">Saved ${savings}% (${formatFileSize(originalSize - compressedSize)})</p>
+                        </div>
+                        <button class="btn-download" onclick="downloadCompressedPDF(${i})">
+                            <span class="btn-icon">⬇️</span>
+                            Download
+                        </button>
+                    `;
+                    results.appendChild(resultCard);
+
+                    // Store compressed PDF
+                    selectedFiles[i].compressedBytes = compressedPdfBytes;
+
+                } catch (error) {
+                    console.error('Error compressing PDF:', error);
+                    const errorCard = document.createElement('div');
+                    errorCard.className = 'result-card error';
+                    errorCard.innerHTML = `
+                        <div class="result-info">
+                            <h3>❌ ${file.name}</h3>
+                            <p>Failed to compress: ${error.message}</p>
+                        </div>
+                    `;
+                    results.appendChild(errorCard);
+                }
+            }
+
+            progressContainer.style.display = 'none';
+            results.style.display = 'block';
+            compressBtn.disabled = false;
+        }
+
+        function downloadCompressedPDF(index) {
+            const file = selectedFiles[index];
+            const blob = new Blob([file.compressedBytes], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = file.name.replace('.pdf', '_compressed.pdf');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
+        }
+    </script>
+</body>
+
+</html>

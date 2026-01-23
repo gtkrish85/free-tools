@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Image Compressor - Reduce Image Size Online | Free Tools</title>
+    <meta name="description"
+        content="Compress images online free without losing quality. Reduce JPG, PNG, WebP file sizes up to 90%. No registration required - 100% free online image compression tool.">
+    <meta name="keywords"
+        content="image compressor, compress image, reduce image size, optimize images, image optimizer, free image compressor online, compress jpg, compress png">
+    <meta name="author" content="gtkrish85">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.gtkrish85.com/image-compressor.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.gtkrish85.com/image-compressor.html">
+    <meta property="og:title" content="Free Image Compressor - Reduce Image Size Online">
+    <meta property="og:description"
+        content="Compress images online free. Reduce file sizes up to 90% without quality loss. No registration required.">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Free Image Compressor - Online Tool">
+    <meta property="twitter:description" content="Compress images online free. Reduce sizes up to 90%.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="converter-styles.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Free Tools</a>
+        <div class="nav-links">
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html" class="active">Tools</a>
+            <a href="directory.html">Community</a>
+            <a href="free-tools/blog/index.html">Blog</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="gradient-text">Free Online Image Compressor</h1>
+                <p class="subtitle">Compress images online free and reduce file sizes up to 90% without losing quality.
+                    Optimize JPG, PNG, and WebP images instantly - no registration required.</p>
+            </div>
+
+            <div class="converter-card" id="uploaderCard">
+                <div class="upload-zone" id="uploadZone">
+                    <svg class="upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M7 18C4.23858 18 2 15.7614 2 13C2 10.2386 4.23858 8 7 8C7.36064 8 7.71114 8.0357 8.04975 8.10396C8.51945 5.61652 10.6584 3.75 13.25 3.75C16.1519 3.75 18.5 6.09808 18.5 9C18.5 9.16054 18.4942 9.31962 18.4829 9.47697C20.6566 9.9825 22.25 11.886 22.25 14.125C22.25 16.7493 20.1243 18.875 17.5 18.875H16"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                        <path d="M12 21L12 13M12 13L15 16M12 13L9 16" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <h3>Drop your images here</h3>
+                    <p>or click to browse - completely free online tool</p>
+                    <p class="file-info">Supports JPG, PNG, WebP (Max 10MB per file)</p>
+                    <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                    <button class="browse-btn" id="browseBtn">Browse Images</button>
+                </div>
+
+                <div class="processing-zone hidden" id="processingZone">
+                    <div id="imagesList"></div>
+
+                    <div style="margin: 20px 0;">
+                        <label style="color: #fff; display: block; margin-bottom: 10px;">
+                            <strong>Compression Quality:</strong> <span id="qualityValue">80</span>%
+                        </label>
+                        <input type="range" id="qualitySlider" min="10" max="100" value="80"
+                            style="width: 100%; accent-color: #667eea;">
+                        <p style="color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 8px;">
+                            Lower quality = smaller file size. Recommended: 70-85%
+                        </p>
+                    </div>
+
+                    <button class="convert-btn" id="compressBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 16L12 21M12 21L17 16M12 21V9" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M20 8V6C20 4.89543 19.1046 4 18 4H6C4.89543 4 4 4.89543 4 6V8"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        Compress Images
+                    </button>
+
+                    <button class="download-btn hidden" id="downloadAllBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Download All
+                    </button>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🗜️</div>
+                    <h3>Up to 90% Compression</h3>
+                    <p>Reduce image file sizes dramatically while maintaining visual quality with our advanced
+                        compression algorithm.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Customizable Quality</h3>
+                    <p>Adjust compression levels to find the perfect balance between file size and image quality for
+                        your needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Batch Processing</h3>
+                    <p>Compress multiple images at once. Upload and optimize dozens of images simultaneously - save
+                        time!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>100% Private & Secure</h3>
+                    <p>All compression happens locally in your browser. Your images never leave your device - complete
+                        privacy guaranteed.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 gtkrish85. All rights reserved.</p>
+            <p class="privacy-note">Your privacy is our priority. Our free online tools process files locally and never
+                upload to servers. Compress images securely.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="tools-hub.html">All Tools</a>
+                <a href="free-tools/about.html">About</a>
+                <a href="free-tools/terms.html">Terms & Conditions</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="tools/image-compressor.js"></script>
+</body>
+
+</html>
