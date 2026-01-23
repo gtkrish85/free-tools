@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free QR Code Generator - Create Custom QR Codes Online | Free Tools</title>
+    <meta name="description"
+        content="Generate custom QR codes online free. Create QR codes for URLs, text, WiFi, vCard, and more. Customize colors and size. Download as PNG or SVG - 100% free online tool.">
+    <meta name="keywords"
+        content="qr code generator, create qr code, free qr code, custom qr code, qr code maker, online qr generator, wifi qr code, vcard qr code">
+    <meta name="author" content="gtkrish85">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://www.gtkrish85.com/qr-code-generator.html">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.gtkrish85.com/qr-code-generator.html">
+    <meta property="og:title" content="Free QR Code Generator - Create Custom QR Codes Online">
+    <meta property="og:description"
+        content="Generate custom QR codes online free. Customize colors, size, and download instantly. No registration required.">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Free QR Code Generator - Online Tool">
+    <meta property="twitter:description" content="Create custom QR codes online free. Instant generation and download.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="converter-styles.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Free Tools</a>
+        <div class="nav-links">
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html" class="active">Tools</a>
+            <a href="directory.html">Community</a>
+            <a href="free-tools/blog/index.html">Blog</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="gradient-text">Free Online QR Code Generator</h1>
+                <p class="subtitle">Create custom QR codes online free for URLs, WiFi, contact cards, and more.
+                    Customize colors and size, download as PNG or SVG. No registration required - 100% free QR code
+                    maker.</p>
+            </div>
+
+            <div class="converter-card">
+                <!-- QR Type Selection -->
+                <div style="margin-bottom: 24px;">
+                    <label style="color: #fff; display: block; margin-bottom: 12px; font-weight: 600;">
+                        <strong>QR Code Type:</strong>
+                    </label>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px;">
+                        <button class="qr-type-btn active" data-type="url">🔗 URL</button>
+                        <button class="qr-type-btn" data-type="text">📝 Text</button>
+                        <button class="qr-type-btn" data-type="email">📧 Email</button>
+                        <button class="qr-type-btn" data-type="phone">📱 Phone</button>
+                        <button class="qr-type-btn" data-type="sms">💬 SMS</button>
+                        <button class="qr-type-btn" data-type="wifi">📶 WiFi</button>
+                    </div>
+                </div>
+
+                <!-- Input Forms -->
+                <div id="inputForms">
+                    <!-- URL Form -->
+                    <div class="input-form active" data-form="url">
+                        <label style="color: #fff; display: block; margin-bottom: 8px;">Website URL:</label>
+                        <input type="url" id="urlInput" placeholder="https://example.com" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+                            background: rgba(255,255,255,0.05); color: #fff; font-size: 14px;">
+                    </div>
+
+                    <!-- Text Form -->
+                    <div class="input-form" data-form="text">
+                        <label style="color: #fff; display: block; margin-bottom: 8px;">Text Content:</label>
+                        <textarea id="textInput" rows="4" placeholder="Enter any text..."
+                            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+                            background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; resize: vertical;"></textarea>
+                    </div>
+
+                    <!-- Email Form -->
+                    <div class="input-form" data-form="email">
+                        <label style="color: #fff; display: block; margin-bottom: 8px;">Email Address:</label>
+                        <input type="email" id="emailInput" placeholder="name@example.com" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+                            background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; margin-bottom: 12px;">
+                        <label style="color: #fff; display: block; margin-bottom: 8px;">Subject (optional):</label>
+                        <input type="text" id="emailSubject" placeholder="Email subject" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+                            background: rgba(255,255,255,0.05); color: #fff; font-size: 14px;">
+                    </div>
+
+                    <!-- Phone Form -->
+                    <div class="input-form" data-form="phone">
+                        <label style="color: #fff; display: block; margin-bottom: 8px;">Phone Number:</label>
+                        <input type="tel" id="phoneInput" placeholder="+1 234 567 8900" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+                            background: rgba(255,255,255,0.05); color: #fff; font-size: 14px;">
+                    </div>
+
+                    <!-- SMS Form -->
+                    <div class="input-form" data-form="sms">
+                        <label style="color: #fff; display: block; margin-bottom: 8px;">Phone Number:</label>
+                        <input type="tel" id="smsPhone" placeholder="+1 234 567 8900" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+                            background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; margin-bottom: 12px;">
+                        <label style="color: #fff; display: block; margin-bottom: 8px;">Message (optional):</label>
+                        <textarea id="smsMessage" rows="3" placeholder="Enter message..."
+                            style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+                            background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; resize: vertical;"></textarea>
+                    </div>
+
+                    <!-- WiFi Form -->
+                    <div class="input-form" data-form="wifi">
+                        <label style="color: #fff; display: block; margin-bottom: 8px;">Network Name (SSID):</label>
+                        <input type="text" id="wifiSSID" placeholder="My WiFi Network" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+                            background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; margin-bottom: 12px;">
+                        <label style="color: #fff; display: block; margin-bottom: 8px;">Password:</label>
+                        <input type="text" id="wifiPassword" placeholder="Network password" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+                            background: rgba(255,255,255,0.05); color: #fff; font-size: 14px; margin-bottom: 12px;">
+                        <label style="color: #fff; display: block; margin-bottom: 8px;">Security Type:</label>
+                        <select id="wifiEncryption" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); 
+                            background: rgba(255,255,255,0.05); color: #fff; font-size: 14px;">
+                            <option value="WPA">WPA/WPA2</option>
+                            <option value="WEP">WEP</option>
+                            <option value="nopass">None (Open Network)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Customization Options -->
+                <div style="margin: 24px 0; padding: 20px; background: rgba(255,255,255,0.03); border-radius: 12px;">
+                    <h3 style="color: #fff; margin-bottom: 16px; font-size: 16px;">Customize QR Code</h3>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                        <div>
+                            <label style="color: #fff; display: block; margin-bottom: 8px;">Foreground Color:</label>
+                            <input type="color" id="colorDark" value="#000000"
+                                style="width: 100%; height: 40px; border-radius: 8px; border: none; cursor: pointer;">
+                        </div>
+                        <div>
+                            <label style="color: #fff; display: block; margin-bottom: 8px;">Background Color:</label>
+                            <input type="color" id="colorLight" value="#ffffff"
+                                style="width: 100%; height: 40px; border-radius: 8px; border: none; cursor: pointer;">
+                        </div>
+                        <div>
+                            <label style="color: #fff; display: block; margin-bottom: 8px;">Size: <span
+                                    id="sizeValue">256</span>px</label>
+                            <input type="range" id="qrSize" min="128" max="512" value="256" step="32"
+                                style="width: 100%; accent-color: #667eea;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <button class="convert-btn" id="generateBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="3" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                        <rect x="14" y="3" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                        <rect x="3" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                        <rect x="14" y="14" width="7" height="7" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    Generate QR Code
+                </button>
+
+                <!-- QR Code Preview -->
+                <div id="qrPreview" class="hidden" style="margin-top: 24px; text-align: center;">
+                    <h3 style="color: #fff; margin-bottom: 16px;">Your QR Code:</h3>
+                    <div
+                        style="background: white; display: inline-block; padding: 20px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
+                        <canvas id="qrCanvas"></canvas>
+                    </div>
+
+                    <!-- Download Buttons -->
+                    <div style="margin-top: 20px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                        <button class="download-btn" id="downloadPNG">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Download PNG
+                        </button>
+                        <button class="download-btn" id="downloadSVG">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            Download SVG
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Fully Customizable</h3>
+                    <p>Customize colors, size, and format. Create QR codes that match your brand perfectly with our free
+                        online tool.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Multiple Types</h3>
+                    <p>Generate QR codes for URLs, WiFi, contact info, SMS, email, phone numbers, and plain text - all
+                        free online.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Generation</h3>
+                    <p>Create QR codes instantly in your browser. Real-time preview as you customize - no waiting
+                        required.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Multiple Formats</h3>
+                    <p>Download as PNG for printing or SVG for scalable graphics. Both formats free with no watermarks.
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 gtkrish85. All rights reserved.</p>
+            <p class="privacy-note">Your privacy is our priority. Our free online QR code generator works entirely in
+                your browser.
+                No data is sent to servers - 100% private and secure.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="tools-hub.html">All Tools</a>
+                <a href="free-tools/about.html">About</a>
+                <a href="free-tools/terms.html">Terms & Conditions</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="tools/qr-code-generator.js"></script>
+
+    <style>
+        .qr-type-btn {
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .qr-type-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        .qr-type-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: transparent;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .input-form {
+            display: none;
+        }
+
+        .input-form.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        select option {
+            background: #1a1a2e;
+            color: #fff;
+        }
+    </style>
+</body>
+
+</html>
