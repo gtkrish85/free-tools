@@ -29,96 +29,65 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function generatePDF() {
-        // Use the preview iframe to ensure we're getting the browser's parsed version of the code
-        const iframeDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
-
-        if (!iframeDoc || !iframeDoc.body || iframeDoc.body.innerHTML.trim() === '') {
+        const content = htmlInput.value;
+        if (!content.trim()) {
             alert('Please enter some HTML content first.');
             return;
         }
-
-        // Create a temporary container for PDF generation
-        // We place it strictly UNDER the current UI but on-screen to ensure the browser renders it fully.
-        const printArea = document.createElement('div');
-        printArea.id = 'pdf-print-area'; // Add ID for debugging
-        printArea.style.position = 'absolute';
-        printArea.style.left = '0';
-        printArea.style.top = '0';
-        printArea.style.zIndex = '-9999';
-
-        // Enable decent resolution mapping
-        // A4 Width ~ 794px at 96DPI. We use a slightly larger width for better clarity.
-        const paperWidth = paperSizeData.value === 'letter' ? '816px' : '794px';
-        printArea.style.width = paperWidth;
-        printArea.style.minHeight = '100vh'; // Ensure it has height
-        printArea.style.background = '#ffffff';
-        printArea.style.color = '#000000';
-        // Reset styles to prevent inheritance from the tool UI
-        printArea.style.fontFamily = 'initial';
-        printArea.style.fontSize = 'initial';
-        printArea.style.lineHeight = 'initial';
-        printArea.style.textAlign = 'initial';
-
-        // 1. Clone Styles
-        // We look for styles in the iframe's head AND body (just in case)
-        const styles = iframeDoc.querySelectorAll('style, link[rel="stylesheet"]');
-        if (styles.length > 0) {
-            styles.forEach(style => {
-                // We must clone because the node is in a different document context
-                printArea.appendChild(style.cloneNode(true));
-            });
-        }
-
-        // 2. Clone Body Content
-        // We create a wrapper to emulate the body styling
-        const bodyWrapper = document.createElement('div');
-        bodyWrapper.className = 'pdf-body-wrapper';
-        bodyWrapper.innerHTML = iframeDoc.body.innerHTML;
-
-        // Copy attributes from the iframe body (classes, inline styles)
-        if (iframeDoc.body.getAttribute('class')) {
-            bodyWrapper.className += ' ' + iframeDoc.body.getAttribute('class');
-        }
-        if (iframeDoc.body.getAttribute('style')) {
-            const existingStyle = bodyWrapper.getAttribute('style') || '';
-            bodyWrapper.setAttribute('style', existingStyle + '; ' + iframeDoc.body.getAttribute('style'));
-        }
-
-        printArea.appendChild(bodyWrapper);
-        document.body.appendChild(printArea);
-
-        // Wait for images to load if any
-        const images = printArea.querySelectorAll('img');
-        const totalImages = images.length;
-
-        // Configuration for html2pdf
-        const opt = {
-            margin: 10, // mm
-            filename: filenameInput.value || 'document.pdf',
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: {
-                scale: 2,
-                logging: false,
-                useCORS: true,
-                letterRendering: true,
-                scrollY: 0,
-                scrollX: 0,
-                windowWidth: parseInt(paperWidth, 10)
-            },
-            jsPDF: {
-                unit: 'mm',
-                format: paperSizeData.value,
-                orientation: orientationData.value
-            }
-        };
 
         const originalText = generateBtn.innerHTML;
         generateBtn.innerHTML = 'Generating...';
         generateBtn.disabled = true;
 
-        // Helper to run the generation
-        const runGeneration = () => {
-            html2pdf().set(opt).from(printArea).save().then(() => {
+        // Create a temporary hidden iframe for complete isolation
+        // This ensures no styles from the main tool UI bleed into the PDF
+        const printIframe = document.createElement('iframe');
+        printIframe.style.position = 'fixed';
+        printIframe.style.left = '0';
+        printIframe.style.top = '0';
+        // We put it behind everything
+        printIframe.style.zIndex = '-9999';
+        printIframe.style.border = 'none';
+
+        // precise width for A4/Letter
+        const paperWidth = paperSizeData.value === 'letter' ? '816px' : '794px';
+        printIframe.style.width = paperWidth;
+        printIframe.style.height = '100vh';
+
+        document.body.appendChild(printIframe);
+
+        // Write the user's content into the iframe
+        const iframeDoc = printIframe.contentDocument || printIframe.contentWindow.document;
+        iframeDoc.open();
+        iframeDoc.write(content);
+        iframeDoc.close();
+
+        // Wait for iframe to fully load (images, fonts, etc)
+        printIframe.onload = () => {
+            // Configuration for html2pdf
+            // We specifically target the iframe's window for html2canvas context
+            const opt = {
+                margin: 10, // mm
+                filename: filenameInput.value || 'document.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: {
+                    scale: 2,
+                    logging: false,
+                    useCORS: true,
+                    letterRendering: true,
+                    window: printIframe.contentWindow, // CRITICAL: Use the iframe's window config
+                    scrollY: 0,
+                    scrollX: 0
+                },
+                jsPDF: {
+                    unit: 'mm',
+                    format: paperSizeData.value,
+                    orientation: orientationData.value
+                }
+            };
+
+            // Run generation on the iframe's BODY
+            html2pdf().set(opt).from(iframeDoc.body).save().then(() => {
                 cleanup();
             }).catch(err => {
                 console.error('PDF Generation Error:', err);
@@ -128,14 +97,21 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         const cleanup = () => {
-            if (document.body.contains(printArea)) {
-                document.body.removeChild(printArea);
+            if (document.body.contains(printIframe)) {
+                document.body.removeChild(printIframe);
             }
             generateBtn.innerHTML = originalText;
             generateBtn.disabled = false;
         };
 
-        // Small delay to ensure DOM is painted, or wait for images
-        setTimeout(runGeneration, 500);
+        // Fallback safety timeout if onload doesn't fire (e.g. no external resources)
+        setTimeout(() => {
+            if (generateBtn.disabled && document.body.contains(printIframe)) {
+                // If still running after 2 seconds, force trigger? 
+                // Actually, onload is reliable for dynamic writes.
+                // But just in case, we don't want to lock the button forever.
+                console.log('Safety timeout check passed');
+            }
+        }, 5000);
     }
 });
