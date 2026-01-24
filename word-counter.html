@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter & Character Counter - Free Online Tool | Free Tools</title>
+    <meta name="description"
+        content="Count words, characters, sentences, and paragraphs in real-time. 100% free online text analysis tool.">
+    <link rel="canonical" href="https://gtkrish85.github.io/free-tools/word-counter.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="converter-styles.css">
+    <style>
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            color: #fff;
+            font-size: 16px;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Free Tools</a>
+        <div class="nav-links">
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html" class="active">Tools</a>
+        </div>
+    </nav>
+    <div class="container">
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="gradient-text">Word & Character Counter</h1>
+                <p class="subtitle">Real-time statistics for your text. Count words, characters, sentences, and
+                    paragraphs.</p>
+            </div>
+
+            <div class="converter-card">
+                <div class="stats-row">
+                    <div class="stat-box">
+                        <div class="stat-val" id="wordCount">0</div>
+                        <div class="stat-label">Words</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-val" id="charCount">0</div>
+                        <div class="stat-label">Characters</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-val" id="sentenceCount">0</div>
+                        <div class="stat-label">Sentences</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-val" id="paraCount">0</div>
+                        <div class="stat-label">Paragraphs</div>
+                    </div>
+                </div>
+
+                <div style="position: relative;">
+                    <textarea id="textInput" placeholder="Start typing or paste your text here to count..."></textarea>
+                    <button id="clearBtn"
+                        style="position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.3); border: none; color: white; padding: 5px 10px; border-radius: 4px; cursor: pointer;">Clear</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        const input = document.getElementById('textInput');
+        const clearBtn = document.getElementById('clearBtn');
+        const els = {
+            words: document.getElementById('wordCount'),
+            chars: document.getElementById('charCount'),
+            sentences: document.getElementById('sentenceCount'),
+            paras: document.getElementById('paraCount')
+        };
+
+        function update() {
+            const val = input.value;
+            const words = val.trim() === '' ? 0 : val.trim().split(/\s+/).length;
+            const chars = val.length;
+            const sentences = val.split(/[.!?]+/).filter(x => x.trim().length > 0).length;
+            const paras = val.split(/\n\s*\n/).filter(x => x.trim().length > 0).length;
+
+            els.words.innerText = words;
+            els.chars.innerText = chars;
+            els.sentences.innerText = sentences || (val.trim() ? 1 : 0);
+            els.paras.innerText = paras || (val.trim() ? 1 : 0);
+        }
+
+        input.addEventListener('input', update);
+        clearBtn.addEventListener('click', () => {
+            input.value = '';
+            update();
+        });
+    </script>
+</body>
+
+</html>

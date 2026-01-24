@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum Generator - Dummy Text | Free Tools</title>
+    <meta name="description" content="Generate Lorem Ipsum placeholder text for your designs. 100% free online tool.">
+    <link rel="canonical" href="https://gtkrish85.github.io/free-tools/lorem-ipsum-generator.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="converter-styles.css">
+    <style>
+        .controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .controls label {
+            color: white;
+            margin-right: 10px;
+        }
+
+        .controls input {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(0, 0, 0, 0.2);
+            color: white;
+            width: 80px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Free Tools</a>
+        <div class="nav-links">
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html" class="active">Tools</a>
+        </div>
+    </nav>
+    <div class="container">
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="gradient-text">Lorem Ipsum Generator</h1>
+                <p class="subtitle">Generate placeholder text for your layouts.</p>
+            </div>
+
+            <div class="converter-card">
+                <div class="controls">
+                    <div>
+                        <label>Paragraphs:</label>
+                        <input type="number" id="paras" value="3" min="1" max="50">
+                    </div>
+                    <button class="btn-primary" onclick="generate()">Generate</button>
+                    <button class="btn-secondary" onclick="copy()">Copy</button>
+                </div>
+
+                <div id="output"
+                    style="background: rgba(255,255,255,0.02); padding: 20px; border-radius: 12px; color: rgba(255,255,255,0.8); line-height: 1.6;">
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        const lorem = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.";
+
+        function generate() {
+            const count = document.getElementById('paras').value;
+            let res = '';
+            for (let i = 0; i < count; i++) {
+                res += `<p style="margin-bottom: 1em;">${lorem}</p>`;
+            }
+            document.getElementById('output').innerHTML = res;
+        }
+
+        function copy() {
+            const text = document.getElementById('output').innerText;
+            navigator.clipboard.writeText(text);
+            alert('Copied!');
+        }
+        generate();
+    </script>
+</body>
+
+</html>

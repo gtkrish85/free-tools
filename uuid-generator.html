@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UUID / GUID Generator - Online Tool | Free Tools</title>
+    <meta name="description"
+        content="Generate random UUIDs (v4) online. Generate multiple GUIDs at once. 100% free online developer tool.">
+    <link rel="canonical" href="https://gtkrish85.github.io/free-tools/uuid-generator.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="converter-styles.css">
+    <style>
+        .output-area {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 200px;
+            font-family: monospace;
+            color: #8be9fd;
+            white-space: pre;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Free Tools</a>
+        <div class="nav-links">
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html" class="active">Tools</a>
+        </div>
+    </nav>
+    <div class="container">
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="gradient-text">UUID Generator</h1>
+                <p class="subtitle">Generate version 4 UUIDs (GUIDs) instantly.</p>
+            </div>
+
+            <div class="converter-card" style="text-align: center;">
+                <div style="margin-bottom: 20px;">
+                    <label style="color: #fff; margin-right: 10px;">How many?</label>
+                    <input type="number" id="count" value="5" min="1" max="1000"
+                        style="padding: 8px; border-radius: 6px; border: none; width: 80px;">
+                </div>
+
+                <button class="btn-primary" onclick="generate()">Generate UUIDs</button>
+                <button class="btn-secondary" onclick="copy()">Copy Result</button>
+
+                <div class="output-area" id="output"></div>
+            </div>
+        </main>
+    </div>
+    <script>
+        function generateUUID() {
+            return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+                var r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+                return v.toString(16);
+            });
+        }
+
+        function generate() {
+            const count = Math.min(Math.max(1, document.getElementById('count').value), 1000);
+            const out = document.getElementById('output');
+            let res = '';
+            for (let i = 0; i < count; i++) {
+                res += generateUUID() + '\n';
+            }
+            out.textContent = res;
+        }
+
+        function copy() {
+            const txt = document.getElementById('output').textContent;
+            if (txt) {
+                navigator.clipboard.writeText(txt);
+                alert('Copied to clipboard!');
+            }
+        }
+
+        generate(); // validation
+    </script>
+</body>
+
+</html>

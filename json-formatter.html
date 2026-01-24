@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free JSON Formatter & Validator - Prettify JSON Online | Free Tools</title>
+    <meta name="description"
+        content="Format, validate, and prettify JSON data online for free. Debug your JSON code, minify or beautify with indentation options. 100% free developer tool.">
+    <link rel="canonical" href="https://gtkrish85.github.io/free-tools/json-formatter.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="converter-styles.css">
+    <style>
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            height: 600px;
+        }
+
+        @media (min-width: 768px) {
+            .editor-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .editor-box {
+            display: flex;
+            flex-direction: column;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .box-header {
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .box-label {
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .action-sm {
+            background: none;
+            border: none;
+            color: var(--accent-primary, #667eea);
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .action-sm:hover {
+            text-decoration: underline;
+        }
+
+        textarea {
+            flex: 1;
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #e0e0e0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 13px;
+            padding: 16px;
+            resize: none;
+            outline: none;
+            line-height: 1.5;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Free Tools</a>
+        <div class="nav-links">
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html" class="active">Tools</a>
+        </div>
+    </nav>
+    <div class="container">
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="gradient-text">JSON Formatter & Validator</h1>
+                <p class="subtitle">Format, validate, prettify, or minify your JSON data. 100% free and client-side
+                    secure.</p>
+            </div>
+
+            <div class="converter-card">
+                <div class="controls">
+                    <button class="btn-primary" id="btnFormat" style="padding: 10px 20px;">Format / Beautify</button>
+                    <button class="btn-secondary" id="btnMinify" style="padding: 10px 20px;">Minify</button>
+                    <select id="indentSize"
+                        style="padding: 10px; border-radius: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white;">
+                        <option value="2">2 Spaces</option>
+                        <option value="4" selected>4 Spaces</option>
+                        <option value="tab">Tab</option>
+                    </select>
+                </div>
+
+                <div class="editor-container">
+                    <div class="editor-box">
+                        <div class="box-header">
+                            <span class="box-label">Input JSON</span>
+                            <button class="action-sm" id="btnClear">Clear</button>
+                        </div>
+                        <textarea id="jsonInput" placeholder='{"paste": "your_json_here"}'></textarea>
+                    </div>
+                    <div class="editor-box">
+                        <div class="box-header">
+                            <span class="box-label">Result</span>
+                            <button class="action-sm" id="btnCopy">Copy</button>
+                        </div>
+                        <textarea id="jsonOutput" readonly></textarea>
+                    </div>
+                </div>
+                <div id="statusMsg" style="margin-top: 10px; color: #ff6b6b; font-family: monospace; display: none;">
+                </div>
+            </div>
+        </main>
+        <footer class="footer">
+            <p>&copy; 2026 gtkrish85. All rights reserved.</p>
+        </footer>
+    </div>
+    <script>
+        const input = document.getElementById('jsonInput');
+        const output = document.getElementById('jsonOutput');
+        const status = document.getElementById('statusMsg');
+
+        function formatJSON(minify = false) {
+            try {
+                const val = input.value.trim();
+                if (!val) return;
+                const obj = JSON.parse(val);
+                const space = minify ? 0 : (document.getElementById('indentSize').value === 'tab' ? '\t' : parseInt(document.getElementById('indentSize').value));
+                output.value = JSON.stringify(obj, null, space);
+                status.style.display = 'none';
+                output.style.borderColor = 'rgba(255,255,255,0.1)';
+            } catch (e) {
+                status.textContent = "Error: " + e.message;
+                status.style.display = 'block';
+                output.value = "";
+            }
+        }
+
+        document.getElementById('btnFormat').onclick = () => formatJSON(false);
+        document.getElementById('btnMinify').onclick = () => formatJSON(true);
+        document.getElementById('btnClear').onclick = () => { input.value = ''; output.value = ''; status.style.display = 'none'; };
+        document.getElementById('btnCopy').onclick = () => {
+            if (output.value) {
+                navigator.clipboard.writeText(output.value);
+                const original = document.getElementById('btnCopy').textContent;
+                document.getElementById('btnCopy').textContent = 'Copied!';
+                setTimeout(() => document.getElementById('btnCopy').textContent = original, 2000);
+            }
+        };
+    </script>
+</body>
+
+</html>

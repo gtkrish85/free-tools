@@ -40,19 +40,20 @@ document.addEventListener('DOMContentLoaded', () => {
         generateBtn.disabled = true;
 
         // Create a temporary hidden iframe for complete isolation
-        // This ensures no styles from the main tool UI bleed into the PDF
         const printIframe = document.createElement('iframe');
         printIframe.style.position = 'fixed';
         printIframe.style.left = '0';
         printIframe.style.top = '0';
-        // We put it behind everything
+        // We put it behind everything BUT we ensure it's "visible" to the browser engine
         printIframe.style.zIndex = '-9999';
         printIframe.style.border = 'none';
 
-        // precise width for A4/Letter
-        const paperWidth = paperSizeData.value === 'letter' ? '816px' : '794px';
-        printIframe.style.width = paperWidth;
-        printIframe.style.height = '100vh';
+        // Match A4/Letter size to prevent reflow issues
+        const width = paperSizeData.value === 'letter' ? '816px' : '794px';
+        printIframe.style.width = width;
+        printIframe.style.minHeight = '1000px';
+        printIframe.style.height = 'auto';
+        printIframe.style.background = '#ffffff';
 
         document.body.appendChild(printIframe);
 
@@ -60,58 +61,106 @@ document.addEventListener('DOMContentLoaded', () => {
         const iframeDoc = printIframe.contentDocument || printIframe.contentWindow.document;
         iframeDoc.open();
         iframeDoc.write(content);
+
+        // Inject a normalizer style to ensure good PDF rendering
+        iframeDoc.write(`
+            <style>
+                html, body {
+                    margin: 0;
+                    padding: 0;
+                    background: #fff;
+                    width: 100%;
+                    height: auto;
+                    color: #000;
+                    -webkit-print-color-adjust: exact;
+                }
+                * {
+                    box-sizing: border-box;
+                }
+                img {
+                    max-width: 100%;
+                }
+            </style>
+        `);
         iframeDoc.close();
 
-        // Wait for iframe to fully load (images, fonts, etc)
-        printIframe.onload = () => {
-            // Configuration for html2pdf
-            // We specifically target the iframe's window for html2canvas context
+        let isGenerating = false;
+
+        // Helper to perform the capture
+        const doCapture = () => {
+            if (isGenerating) return;
+            isGenerating = true;
+
             const opt = {
-                margin: 10, // mm
+                margin: 0,
                 filename: filenameInput.value || 'document.pdf',
                 image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: {
                     scale: 2,
                     logging: false,
                     useCORS: true,
-                    letterRendering: true,
-                    window: printIframe.contentWindow, // CRITICAL: Use the iframe's window config
+                    // Critical options for layout preservation
+                    windowWidth: parseInt(width, 10),
+                    width: parseInt(width, 10),
                     scrollY: 0,
-                    scrollX: 0
+                    x: 0,
+                    y: 0,
+                    window: printIframe.contentWindow // Use iframe window context
                 },
                 jsPDF: {
-                    unit: 'mm',
+                    unit: 'pt',
                     format: paperSizeData.value,
                     orientation: orientationData.value
-                }
+                },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
             };
 
-            // Run generation on the iframe's BODY
-            html2pdf().set(opt).from(iframeDoc.body).save().then(() => {
-                cleanup();
-            }).catch(err => {
-                console.error('PDF Generation Error:', err);
-                alert('Error generating PDF.');
-                cleanup();
-            });
+            // Use html2pdf worker API properly
+            html2pdf().set(opt).from(iframeDoc.body).save()
+                .then(() => {
+                    // Success logic
+                    cleanup();
+                })
+                .catch(err => {
+                    console.error('PDF Generation Error:', err);
+                    alert('Error generating PDF. Please check console for details.');
+                    cleanup();
+                });
         };
 
         const cleanup = () => {
             if (document.body.contains(printIframe)) {
-                document.body.removeChild(printIframe);
+                // Remove after a slight delay to ensure download starts
+                setTimeout(() => {
+                    document.body.removeChild(printIframe);
+                    generateBtn.innerHTML = originalText;
+                    generateBtn.disabled = false;
+                }, 1000);
+            } else {
+                generateBtn.innerHTML = originalText;
+                generateBtn.disabled = false;
             }
-            generateBtn.innerHTML = originalText;
-            generateBtn.disabled = false;
         };
 
-        // Fallback safety timeout if onload doesn't fire (e.g. no external resources)
+        // Trigger logic:
+        // document.close() is synchronous, but image loading is not.
+        // We'll trust onload, but we MUST have a fail-safe race condition check
+        // because sometimes onload fires instantaneously if no external resources.
+
+        if (iframeDoc.readyState === 'complete') {
+            setTimeout(doCapture, 500);
+        } else {
+            printIframe.onload = () => {
+                setTimeout(doCapture, 500);
+            };
+        }
+
+        // Fallback safety timeout
         setTimeout(() => {
-            if (generateBtn.disabled && document.body.contains(printIframe)) {
-                // If still running after 2 seconds, force trigger? 
-                // Actually, onload is reliable for dynamic writes.
-                // But just in case, we don't want to lock the button forever.
-                console.log('Safety timeout check passed');
+            if (!isGenerating && document.body.contains(printIframe)) {
+                console.log('Forcing capture via timeout');
+                doCapture();
             }
-        }, 5000);
+        }, 3000);
     }
 });

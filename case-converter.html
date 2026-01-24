@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Converter - Upper, Lower, Title Case | Free Tools</title>
+    <meta name="description"
+        content="Convert text to UPPERCASE, lowercase, Title Case, camelCase, snake_case and more. 100% free online tool.">
+    <link rel="canonical" href="https://gtkrish85.github.io/free-tools/case-converter.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="converter-styles.css">
+    <style>
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .controls-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .controls-row button {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .controls-row button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #667eea;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            color: #fff;
+            font-size: 16px;
+            resize: vertical;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Free Tools</a>
+        <div class="nav-links">
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html" class="active">Tools</a>
+        </div>
+    </nav>
+    <div class="container">
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="gradient-text">Case Converter</h1>
+                <p class="subtitle">Transform text to various cases instantly.</p>
+            </div>
+
+            <div class="converter-card">
+                <div class="controls-row">
+                    <button onclick="transform('upper')">UPPER CASE</button>
+                    <button onclick="transform('lower')">lower case</button>
+                    <button onclick="transform('title')">Title Case</button>
+                    <button onclick="transform('sentence')">Sentence case</button>
+                    <button onclick="transform('camel')">camelCase</button>
+                    <button onclick="transform('snake')">snake_case</button>
+                    <button onclick="transform('kebab')">kebab-case</button>
+                    <button onclick="transform('download')">Download Text</button>
+                    <button onclick="copy()">Copy Text</button>
+                </div>
+
+                <textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
+
+                <div style="margin-top: 10px; font-size: 12px; color: rgba(255,255,255,0.5);">
+                    words: <span id="wCount">0</span> | chars: <span id="cCount">0</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        const input = document.getElementById('textInput');
+
+        function transform(mode) {
+            let val = input.value;
+            if (!val && mode !== 'download') return;
+
+            switch (mode) {
+                case 'upper': val = val.toUpperCase(); break;
+                case 'lower': val = val.toLowerCase(); break;
+                case 'title':
+                    val = val.toLowerCase().split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+                    break;
+                case 'sentence':
+                    val = val.toLowerCase().replace(/(^\s*\w|[\.\!\?]\s*\w)/g, c => c.toUpperCase());
+                    break;
+                case 'camel':
+                    val = val.replace(/(?:^\w|[A-Z]|\b\w)/g, (w, i) => i === 0 ? w.toLowerCase() : w.toUpperCase()).replace(/\s+/g, '');
+                    break;
+                case 'snake':
+                    val = val.match(/[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g)
+                        .map(x => x.toLowerCase()).join('_');
+                    break;
+                case 'kebab':
+                    val = val.match(/[A-Z]{2,}(?=[A-Z][a-z]+[0-9]*|\b)|[A-Z]?[a-z]+[0-9]*|[A-Z]|[0-9]+/g)
+                        .map(x => x.toLowerCase()).join('-');
+                    break;
+                case 'download':
+                    const blob = new Blob([input.value], { type: 'text/plain' });
+                    const a = document.createElement('a');
+                    a.href = URL.createObjectURL(blob);
+                    a.download = 'converted-text.txt';
+                    a.click();
+                    return;
+            }
+            input.value = val;
+            updateStats();
+        }
+
+        function copy() {
+            navigator.clipboard.writeText(input.value);
+            alert('Copied!');
+        }
+
+        function updateStats() {
+            const v = input.value;
+            document.getElementById('wCount').innerText = v.trim() ? v.trim().split(/\s+/).length : 0;
+            document.getElementById('cCount').innerText = v.length;
+        }
+
+        input.addEventListener('input', updateStats);
+    </script>
+</body>
+
+</html>

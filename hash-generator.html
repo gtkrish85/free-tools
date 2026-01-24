@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hash Generator (MD5, SHA256) - Online Tool | Free Tools</title>
+    <meta name="description"
+        content="Generate MD5, SHA1, SHA256, and SHA512 hashes from string input. 100% free online hash generator.">
+    <link rel="canonical" href="https://gtkrish85.github.io/free-tools/hash-generator.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <link rel="stylesheet" href="converter-styles.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Free Tools</a>
+        <div class="nav-links">
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html" class="active">Tools</a>
+        </div>
+    </nav>
+    <div class="container">
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="gradient-text">Hash Generator</h1>
+                <p class="subtitle">Generate cryptographic hashes (MD5, SHA256, etc) securely in your browser.</p>
+            </div>
+
+            <div class="converter-card">
+                <div style="margin-bottom:20px;">
+                    <label style="color:#fff;">Input Text</label>
+                    <textarea id="input"
+                        style="width:100%; height:100px; padding:10px; margin-top:5px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); color:#fff; border-radius:8px;"
+                        placeholder="Type something to hash..."></textarea>
+                </div>
+
+                <div class="hash-result">
+                    <label>MD5</label>
+                    <div class="result-box">
+                        <input type="text" id="md5" readonly>
+                        <button onclick="copy('md5')">Copy</button>
+                    </div>
+                </div>
+
+                <div class="hash-result">
+                    <label>SHA-1</label>
+                    <div class="result-box">
+                        <input type="text" id="sha1" readonly>
+                        <button onclick="copy('sha1')">Copy</button>
+                    </div>
+                </div>
+
+                <div class="hash-result">
+                    <label>SHA-256</label>
+                    <div class="result-box">
+                        <input type="text" id="sha256" readonly>
+                        <button onclick="copy('sha256')">Copy</button>
+                    </div>
+                </div>
+
+                <div class="hash-result">
+                    <label>SHA-512</label>
+                    <div class="result-box">
+                        <input type="text" id="sha512" readonly>
+                        <button onclick="copy('sha512')">Copy</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        .hash-result {
+            margin-bottom: 15px;
+        }
+
+        .hash-result label {
+            display: block;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .result-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .result-box input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            color: #8be9fd;
+            font-family: monospace;
+            border-radius: 6px;
+        }
+
+        .result-box button {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .result-box button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+
+    <script>
+        const input = document.getElementById('input');
+        input.addEventListener('input', () => {
+            const val = input.value;
+            if (!val) {
+                ['md5', 'sha1', 'sha256', 'sha512'].forEach(id => document.getElementById(id).value = '');
+                return;
+            }
+            document.getElementById('md5').value = CryptoJS.MD5(val);
+            document.getElementById('sha1').value = CryptoJS.SHA1(val);
+            document.getElementById('sha256').value = CryptoJS.SHA256(val);
+            document.getElementById('sha512').value = CryptoJS.SHA512(val);
+        });
+
+        function copy(id) {
+            const el = document.getElementById(id);
+            if (el.value) {
+                navigator.clipboard.writeText(el.value);
+                const btn = el.nextElementSibling;
+                const original = btn.innerText;
+                btn.innerText = '✓';
+                setTimeout(() => btn.innerText = original, 1000);
+            }
+        }
+    </script>
+</body>
+
+</html>
