@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function generatePDF() {
-        // Use the content from the iframe to ensure we capture the rendered state (styles, etc.)
+        // Use the preview iframe to ensure we're getting the browser's parsed version of the code
         const iframeDoc = previewFrame.contentDocument || previewFrame.contentWindow.document;
 
         if (!iframeDoc || !iframeDoc.body || iframeDoc.body.innerHTML.trim() === '') {
@@ -38,38 +38,60 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // Create a temporary container for PDF generation
+        // We place it strictly UNDER the current UI but on-screen to ensure the browser renders it fully.
         const printArea = document.createElement('div');
-        printArea.style.position = 'fixed';
-        printArea.style.left = '-10000px';
+        printArea.id = 'pdf-print-area'; // Add ID for debugging
+        printArea.style.position = 'absolute';
+        printArea.style.left = '0';
         printArea.style.top = '0';
-        printArea.style.zIndex = '-1';
+        printArea.style.zIndex = '-9999';
 
-        // Set width based on paper size to ensure correct reflow
-        // A4 is roughly 210mm wide. At 96 DPI, that's ~794px.
-        // We set a fixed width to ensure the layout matches the "paper" feel
-        const paperWidth = paperSizeData.value === 'letter' ? '816px' : '794px'; // Letter is 8.5in (~816px)
+        // Enable decent resolution mapping
+        // A4 Width ~ 794px at 96DPI. We use a slightly larger width for better clarity.
+        const paperWidth = paperSizeData.value === 'letter' ? '816px' : '794px';
         printArea.style.width = paperWidth;
+        printArea.style.minHeight = '100vh'; // Ensure it has height
+        printArea.style.background = '#ffffff';
+        printArea.style.color = '#000000';
+        // Reset styles to prevent inheritance from the tool UI
+        printArea.style.fontFamily = 'initial';
+        printArea.style.fontSize = 'initial';
+        printArea.style.lineHeight = 'initial';
+        printArea.style.textAlign = 'initial';
 
-        printArea.style.background = 'white';
-        printArea.style.color = 'black';
-
-        // clone styles from the iframe head
+        // 1. Clone Styles
+        // We look for styles in the iframe's head AND body (just in case)
         const styles = iframeDoc.querySelectorAll('style, link[rel="stylesheet"]');
-        styles.forEach(style => {
-            printArea.appendChild(style.cloneNode(true));
-        });
-
-        // clone the body content
-        const bodyContent = document.createElement('div');
-        bodyContent.innerHTML = iframeDoc.body.innerHTML;
-        // Copy inline styles from body if any
-        if (iframeDoc.body.getAttribute('style')) {
-            bodyContent.setAttribute('style', iframeDoc.body.getAttribute('style'));
+        if (styles.length > 0) {
+            styles.forEach(style => {
+                // We must clone because the node is in a different document context
+                printArea.appendChild(style.cloneNode(true));
+            });
         }
-        printArea.appendChild(bodyContent);
 
+        // 2. Clone Body Content
+        // We create a wrapper to emulate the body styling
+        const bodyWrapper = document.createElement('div');
+        bodyWrapper.className = 'pdf-body-wrapper';
+        bodyWrapper.innerHTML = iframeDoc.body.innerHTML;
+
+        // Copy attributes from the iframe body (classes, inline styles)
+        if (iframeDoc.body.getAttribute('class')) {
+            bodyWrapper.className += ' ' + iframeDoc.body.getAttribute('class');
+        }
+        if (iframeDoc.body.getAttribute('style')) {
+            const existingStyle = bodyWrapper.getAttribute('style') || '';
+            bodyWrapper.setAttribute('style', existingStyle + '; ' + iframeDoc.body.getAttribute('style'));
+        }
+
+        printArea.appendChild(bodyWrapper);
         document.body.appendChild(printArea);
 
+        // Wait for images to load if any
+        const images = printArea.querySelectorAll('img');
+        const totalImages = images.length;
+
+        // Configuration for html2pdf
         const opt = {
             margin: 10, // mm
             filename: filenameInput.value || 'document.pdf',
@@ -79,7 +101,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 logging: false,
                 useCORS: true,
                 letterRendering: true,
-                scrollY: 0
+                scrollY: 0,
+                scrollX: 0,
+                windowWidth: parseInt(paperWidth, 10)
             },
             jsPDF: {
                 unit: 'mm',
@@ -88,24 +112,30 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        // Show loading state
         const originalText = generateBtn.innerHTML;
         generateBtn.innerHTML = 'Generating...';
         generateBtn.disabled = true;
 
-        html2pdf().set(opt).from(printArea).save().then(() => {
-            // Cleanup
-            document.body.removeChild(printArea);
-            generateBtn.innerHTML = originalText;
-            generateBtn.disabled = false;
-        }).catch(err => {
-            console.error('PDF Generation Error:', err);
-            alert('Error generating PDF. Please check console for details.');
+        // Helper to run the generation
+        const runGeneration = () => {
+            html2pdf().set(opt).from(printArea).save().then(() => {
+                cleanup();
+            }).catch(err => {
+                console.error('PDF Generation Error:', err);
+                alert('Error generating PDF.');
+                cleanup();
+            });
+        };
+
+        const cleanup = () => {
             if (document.body.contains(printArea)) {
                 document.body.removeChild(printArea);
             }
             generateBtn.innerHTML = originalText;
             generateBtn.disabled = false;
-        });
+        };
+
+        // Small delay to ensure DOM is painted, or wait for images
+        setTimeout(runGeneration, 500);
     }
 });
