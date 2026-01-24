@@ -27,6 +27,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="converter-styles.css">
+    <link rel="stylesheet" href="sidebar.css">
 
     <style>
         .gallery-grid {
@@ -161,17 +162,73 @@
 <body>
     <div class="background-gradient"></div>
 
-    <nav class="navbar">
-        <a href="index.html" class="nav-logo">Free Tools</a>
-        <div class="nav-links">
-            <a href="tools-hub.html">Free Tools</a>
-            <a href="tools-hub.html">Free Tools</a>
-            <a href="tools-hub.html">Tools</a>
-            <a href="coloring-pages.html" class="active" style="font-weight: 700;">Coloring</a>
-            <a href="directory.html">Community</a>
-            <a href="free-tools/blog/index.html">Blog</a>
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar-nav">
+        <div class="sidebar-header">
+            <a href="index.html" class="sidebar-brand">
+                <span class="sidebar-logo-icon">🏹</span>
+                <span>Free Tools</span>
+            </a>
+            <button id="sidebarToggle" class="sidebar-toggle-btn">
+                <span>◀</span>
+            </button>
+        </div>
+
+        <div class="sidebar-menu">
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Home</span>
+            </a>
+            <a href="tools-hub.html" class="nav-item">
+                <span class="nav-icon">🗣️</span>
+                <span class="nav-text">Free Tools</span>
+            </a>
+            <a href="tools-hub.html" class="nav-item">
+                <span class="nav-icon">🎙️</span>
+                <span class="nav-text">Free Tools</span>
+            </a>
+            <a href="tools-hub.html" class="nav-item">
+                <span class="nav-icon">🛠️</span>
+                <span class="nav-text">Tools</span>
+            </a>
+            <a href="coloring-pages.html" class="nav-item active">
+                <span class="nav-icon">🎨</span>
+                <span class="nav-text">Coloring</span>
+            </a>
+            <a href="directory.html" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Community</span>
+            </a>
+            <a href="free-tools/blog/index.html" class="nav-item">
+                <span class="nav-icon">📰</span>
+                <span class="nav-text">Blog</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="cta-box">
+                <h4>New App!</h4>
+                <a href="tools-hub.html" class="btn-small">Check Free Tools</a>
+            </div>
         </div>
     </nav>
+
+    <!-- Mobile Header -->
+    <div class="mobile-top-bar" style="display: none;">
+        <button id="mobileMenuBtn" class="mobile-menu-btn">☰</button>
+        <a href="index.html" class="mobile-logo">Free Tools</a>
+        <div style="width: 24px;"></div> <!-- Spacer -->
+    </div>
+    <div id="mobileOverlay" class="overlay"></div>
+
+    <!-- Mobile Display Logic Styles -->
+    <style>
+        @media (max-width: 768px) {
+            .mobile-top-bar {
+                display: flex !important;
+            }
+        }
+    </style>
 
     <div class="container">
         <main class="main-content">
@@ -218,6 +275,8 @@
                     { id: 'superhero', title: 'Super Hero', cat: 'Action / Kids', file: 'superhero.png' },
                     { id: 'hotairballoon', title: 'Hot Air Balloons', cat: 'Travel / Sky', file: 'hotairballoon.png' },
                     { id: 'pizza', title: 'Pizza Party', cat: 'Food / Fun', file: 'pizza.png' },
+                    { id: 'steampunk_owl', title: 'Steampunk Owl', cat: 'Fantasy / Adult', file: 'steampunk_owl.png' },
+                    { id: 'geometric_lion', title: 'Geometric Lion', cat: 'Art / Abstract', file: 'geometric_lion.png' },
                     { id: 'princess_crown', title: 'Princess Crown', cat: 'Fantasy / Princess', file: 'princess_crown.svg' },
                     { id: 'mermaid_tail', title: 'Mermaid Tail', cat: 'Fantasy / Sea', file: 'mermaid_tail.svg' },
                     { id: 'superhero_mask', title: 'Hero Mask', cat: 'Action / Fun', file: 'superhero_mask.svg' },
@@ -325,8 +384,10 @@
 
                 // Initialize
                 loadMoreBtn.addEventListener('click', renderGallery);
+                loadMoreBtn.addEventListener('click', renderGallery);
                 renderGallery(); // Load first batch
             </script>
+            <script src="sidebar.js"></script>
 
             <!-- Vercel Analytics -->
             <script defer src="/_vercel/insights/script.js"></script>
