@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Coloring Pages - Download & Print | Free Tools</title>
+    <meta name="description"
+        content="Download free high-quality coloring pages for kids and adults. Mandalas, animals, space themes, and more. 100% free, printable PDF and PNG formats.">
+    <meta name="keywords"
+        content="free coloring pages, printable coloring sheets, mandala coloring, kids coloring pages, adult coloring book, free printables">
+    <meta name="author" content="gtkrish85">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://gtkrish85.github.io/free-tools/coloring-pages.html">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Free Coloring Pages - Download & Print">
+    <meta property="og:description"
+        content="Download free high-quality coloring pages. Mandalas, animals, space, and more. 100% free and printable.">
+    <meta property="og:url" content="https://gtkrish85.github.io/free-tools/coloring-pages.html">
+    <meta property="og:image" content="https://gtkrish85.github.io/free-tools/assets/coloring/mandala.png">
+    <meta property="og:site_name" content="Free Tools">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="converter-styles.css">
+
+    <style>
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .coloring-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .coloring-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(102, 126, 234, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background: #fff;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+
+        .card-title {
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .card-category {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-download,
+        .btn-print {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-download:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        .btn-print {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-print:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .print-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .print-modal img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            .print-modal,
+            .print-modal * {
+                visibility: visible;
+                display: flex !important;
+            }
+
+            .print-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Free Tools</a>
+        <div class="nav-links">
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html">Free Tools</a>
+            <a href="tools-hub.html">Tools</a>
+            <a href="directory.html">Community</a>
+            <a href="free-tools/blog/index.html">Blog</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="gradient-text">Free Coloring Pages</h1>
+                <p class="subtitle">Relax and create with our collection of free, high-quality printable coloring
+                    sheets. Perfect for kids and adults. No registration required.</p>
+            </div>
+
+            <!-- Dynamic Gallery Container -->
+            <div id="galleryGrid" class="gallery-grid">
+                <!-- Cards injected by JS -->
+            </div>
+
+            <div class="category-section" style="margin-top: 60px; text-align: center;">
+                <button id="loadMoreBtn" class="btn-print"
+                    style="margin: 0 auto; background: rgba(102, 126, 234, 0.2); color: #667eea; border-color: rgba(102, 126, 234, 0.4);">
+                    Show More Pages
+                </button>
+            </div>
+
+            <!-- Hidden Canvas for Watermarking -->
+            <canvas id="watermarkCanvas" style="display: none;"></canvas>
+
+            <!-- Print Modal Container -->
+            <div id="printContainer" class="print-modal">
+                <img id="printImageSrc" src="" alt="Print Preview">
+            </div>
+
+            <script>
+                const imageAssets = [
+                    { id: 'mandala', title: 'Mindful Mandala', cat: 'Adult / Relax', file: 'mandala.png' },
+                    { id: 'space', title: 'Space Adventure', cat: 'Kids / Space', file: 'space.png' },
+                    { id: 'animals', title: 'Forest Friends', cat: 'Kids / Animals', file: 'animals.png' },
+                    { id: 'underwater', title: 'Ocean Life', cat: 'Nature / Sea', file: 'underwater.png' },
+                    { id: 'dinosaur', title: 'Prehistoric Pal', cat: 'Kids / Dino', file: 'dinosaur.png' },
+                    { id: 'unicorn', title: 'Magical Unicorn', cat: 'Fantasy / Kids', file: 'unicorn.png' },
+                    { id: 'racecar', title: 'Speed Racer', cat: 'Kids / Cars', file: 'racecar.png' },
+                    { id: 'flowers', title: 'Floral Bouquet', cat: 'Nature / Adult', file: 'flowers.png' },
+                    { id: 'castle', title: 'Fairy Tale Castle', cat: 'Fantasy', file: 'castle.png' },
+                    { id: 'butterfly', title: 'Butterfly Garden', cat: 'Nature', file: 'butterfly.png' },
+                    { id: 'robot', title: 'Friendly Robot', cat: 'Sci-Fi / Kids', file: 'robot.png' },
+                    { id: 'fruit', title: 'Fruit Basket', cat: 'Food / Still Life', file: 'fruit_basket.png' },
+                    { id: 'superhero', title: 'Super Hero', cat: 'Action / Kids', file: 'superhero.png' },
+                    { id: 'hotairballoon', title: 'Hot Air Balloons', cat: 'Travel / Sky', file: 'hotairballoon.png' },
+                    { id: 'pizza', title: 'Pizza Party', cat: 'Food / Fun', file: 'pizza.png' },
+                    { id: 'princess_crown', title: 'Princess Crown', cat: 'Fantasy / Princess', file: 'princess_crown.svg' },
+                    { id: 'mermaid_tail', title: 'Mermaid Tail', cat: 'Fantasy / Sea', file: 'mermaid_tail.svg' },
+                    { id: 'superhero_mask', title: 'Hero Mask', cat: 'Action / Fun', file: 'superhero_mask.svg' },
+                    { id: 'unicorn_portrait', title: 'Unicorn Portrait', cat: 'Fantasy / Animals', file: 'unicorn_portrait.svg' }
+                ];
+
+                const galleryGrid = document.getElementById('galleryGrid');
+                const loadMoreBtn = document.getElementById('loadMoreBtn');
+                let displayedCount = 0;
+                const BATCH_SIZE = 9;
+
+                function renderGallery() {
+                    const nextBatch = imageAssets.slice(displayedCount, displayedCount + BATCH_SIZE);
+
+                    nextBatch.forEach(img => {
+                        const card = document.createElement('div');
+                        card.className = 'coloring-card';
+                        card.innerHTML = `
+                    <img src="assets/coloring/${img.file}" alt="${img.title}" class="card-image" loading="lazy">
+                    <h3 class="card-title">${img.title}</h3>
+                    <div class="card-category">${img.cat}</div>
+                    <div class="action-buttons">
+                        <button onclick="downloadWithWatermark('assets/coloring/${img.file}', '${img.file}')" class="btn-download">
+                            <span>⬇️</span> Download
+                        </button>
+                        <button onclick="printImage('assets/coloring/${img.file}')" class="btn-print">
+                            <span>🖨️</span> Print
+                        </button>
+                    </div>
+                `;
+                        galleryGrid.appendChild(card);
+                    });
+
+                    displayedCount += nextBatch.length;
+                    if (displayedCount >= imageAssets.length) {
+                        loadMoreBtn.style.display = 'none';
+                    }
+                }
+
+                // Invisible Watermarking Function
+                function downloadWithWatermark(imageSrc, fileName) {
+                    const canvas = document.getElementById('watermarkCanvas');
+                    const ctx = canvas.getContext('2d');
+                    const img = new Image();
+
+                    img.crossOrigin = "Anonymous";
+                    img.onload = function () {
+                        // Set canvas to high res
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+
+                        // Draw original image
+                        ctx.drawImage(img, 0, 0);
+
+                        // Add "Invisible" Watermark (Very low opacity, but present in file data)
+                        // 1. Visible but subtle copyright at bottom
+                        ctx.globalAlpha = 0.3; // Low opacity
+                        ctx.font = `bold ${Math.max(12, img.width * 0.02)}px Arial`;
+                        ctx.fillStyle = "#cccccc";
+                        ctx.textAlign = "right";
+                        ctx.fillText("© gtkrish85", img.width - 20, img.height - 20);
+
+                        // 2. "Invisible" Steganography-like pixel (simplified)
+                        // We draw a tiny almost-white text in the very top left corner
+                        ctx.fillStyle = "#ffffff";
+                        ctx.globalAlpha = 0.01; // Effectively invisible
+                        ctx.fillText("Copyright gtkrish85 2026", 100, 20);
+
+                        // Convert to blob and download
+                        canvas.toBlob(function (blob) {
+                            const url = URL.createObjectURL(blob);
+                            const link = document.createElement('a');
+                            link.download = "gtkrish85_" + fileName;
+                            link.href = url;
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            URL.revokeObjectURL(url);
+                        }, 'image/png');
+                    };
+                    img.src = imageSrc;
+                }
+
+                function printImage(imageSrc) {
+                    const printContainer = document.getElementById('printContainer');
+                    const printImage = document.getElementById('printImageSrc');
+
+                    // For printing, we could also use the watermarked version if we wanted
+                    // creating a temporary image for print
+                    printImage.src = imageSrc;
+                    printContainer.style.display = 'flex';
+
+                    setTimeout(() => {
+                        window.print();
+                    }, 500);
+                }
+
+                document.getElementById('printContainer').addEventListener('click', () => {
+                    document.getElementById('printContainer').style.display = 'none';
+                });
+
+                window.addEventListener('afterprint', () => {
+                    document.getElementById('printContainer').style.display = 'none';
+                });
+
+                // Initialize
+                loadMoreBtn.addEventListener('click', renderGallery);
+                renderGallery(); // Load first batch
+            </script>
+
+            <!-- Vercel Analytics -->
+            <script defer src="/_vercel/insights/script.js"></script>
+</body>
+
+</html>

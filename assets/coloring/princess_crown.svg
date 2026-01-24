@@ -1,0 +1,13 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="800" height="800" fill="white"/>
+    <!-- Princess Crown -->
+    <path d="M100,500 L100,300 L250,450 L400,150 L550,450 L700,300 L700,500 Z" stroke="black" stroke-width="15" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="100" cy="280" r="30" stroke="black" stroke-width="15" fill="none"/>
+    <circle cx="400" cy="130" r="40" stroke="black" stroke-width="15" fill="none"/>
+    <circle cx="700" cy="280" r="30" stroke="black" stroke-width="15" fill="none"/>
+    <circle cx="250" cy="550" r="15" stroke="black" stroke-width="10" fill="none"/>
+    <circle cx="400" cy="550" r="15" stroke="black" stroke-width="10" fill="none"/>
+    <circle cx="550" cy="550" r="15" stroke="black" stroke-width="10" fill="none"/>
+    <!-- Decor -->
+    <path d="M150,580 Q400,650 650,580" stroke="black" stroke-width="10" fill="none"/>
+</svg>
