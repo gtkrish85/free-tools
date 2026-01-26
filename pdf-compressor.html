@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Content Security Policy: Whitelist allowed sources to prevent injection attacks -->
     <meta http-equiv="Content-Security-Policy" content="
         default-src 'self';
@@ -24,23 +24,80 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="converter-styles.css">
+    <link rel="stylesheet" href="sidebar.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 </head>
 
 <body>
     <div class="background-gradient"></div>
 
-    <nav class="navbar">
-        <a href="index.html" class="nav-logo">Free Tools</a>
-        <div class="nav-links">
-            <a href="tools-hub.html">Free Tools</a>
-            <a href="tools-hub.html">Free Tools</a>
-            <a href="tools-hub.html" class="active">Tools</a>
-            <a href="coloring-pages.html">Coloring</a>
-            <a href="directory.html">Community</a>
-            <a href="free-tools/blog/index.html">Blog</a>
+    <!-- Sidebar Navigation -->
+    <nav id="sidebar" class="sidebar-nav">
+        <div class="sidebar-header">
+            <a href="index.html" class="sidebar-brand">
+                <span class="sidebar-logo-icon">🏹</span>
+                <span>Free Tools</span>
+            </a>
+            <button id="sidebarToggle" class="sidebar-toggle-btn">
+                <span>◀</span>
+            </button>
+        </div>
+
+        <div class="sidebar-menu">
+            <a href="index.html" class="nav-item">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Home</span>
+            </a>
+            <a href="tools-hub.html" class="nav-item">
+                <span class="nav-icon">🗣️</span>
+                <span class="nav-text">Free Tools</span>
+            </a>
+            <a href="tools-hub.html" class="nav-item">
+                <span class="nav-icon">🎙️</span>
+                <span class="nav-text">Free Tools</span>
+            </a>
+            <a href="tools-hub.html" class="nav-item active">
+                <span class="nav-icon">🛠️</span>
+                <span class="nav-text">Tools</span>
+            </a>
+            <a href="coloring-pages.html" class="nav-item">
+                <span class="nav-icon">🎨</span>
+                <span class="nav-text">Coloring</span>
+            </a>
+            <a href="directory.html" class="nav-item">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">Community</span>
+            </a>
+            <a href="free-tools/blog/index.html" class="nav-item">
+                <span class="nav-icon">📰</span>
+                <span class="nav-text">Blog</span>
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="cta-box">
+                <h4>New App!</h4>
+                <a href="tools-hub.html" class="btn-small">Check Free Tools</a>
+            </div>
         </div>
     </nav>
+
+    <!-- Mobile Header -->
+    <div class="mobile-top-bar" style="display: none;">
+        <button id="mobileMenuBtn" class="mobile-menu-btn">☰</button>
+        <a href="index.html" class="mobile-logo">Free Tools</a>
+        <div style="width: 24px;"></div> <!-- Spacer -->
+    </div>
+    <div id="mobileOverlay" class="overlay"></div>
+
+    <!-- Mobile Display Logic Styles -->
+    <style>
+        @media (max-width: 768px) {
+            .mobile-top-bar {
+                display: flex !important;
+            }
+        }
+    </style>
 
     <div class="container">
         <main class="main-content">
@@ -52,13 +109,13 @@
 
             <div class="converter-card">
                 <div class="upload-zone" id="uploadZone">
-                    <div class="upload-icon">ðŸ“„</div>
+                    <div class="upload-icon">📄</div>
                     <h2>Drop your PDF here</h2>
                     <p>or click to browse - completely free online tool</p>
                     <p class="file-support">Supports PDF files (Max 50MB per file)</p>
                     <input type="file" id="fileInput" accept=".pdf" multiple hidden>
                     <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
-                        <span class="btn-icon">ðŸ“</span>
+                        <span class="btn-icon">📁</span>
                         Browse PDF Files
                     </button>
                 </div>
@@ -77,7 +134,7 @@
                     </div>
 
                     <button class="btn-primary" id="compressBtn" onclick="compressPDFs()">
-                        <span class="btn-icon">ðŸ—œï¸</span>
+                        <span class="btn-icon">🗜️</span>
                         Compress PDFs
                     </button>
                 </div>
@@ -94,17 +151,17 @@
 
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">ðŸ—œï¸</div>
+                    <div class="feature-icon">🗜️</div>
                     <h3>Up to 90% Smaller</h3>
                     <p>Reduce PDF file size significantly while maintaining quality</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">âš¡</div>
+                    <div class="feature-icon">⚡</div>
                     <h3>Batch Processing</h3>
                     <p>Compress multiple PDF files at once to save time</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">ðŸ”’</div>
+                    <div class="feature-icon">🔒</div>
                     <h3>100% Private & Secure</h3>
                     <p>All compression happens in your browser - files never leave your device</p>
                 </div>
@@ -245,12 +302,12 @@
                     resultCard.className = 'result-card';
                     resultCard.innerHTML = `
                         <div class="result-info">
-                            <h3>âœ… ${file.name}</h3>
-                            <p>Original: ${formatFileSize(originalSize)} â†’ Compressed: ${formatFileSize(compressedSize)}</p>
+                            <h3>✅ ${file.name}</h3>
+                            <p>Original: ${formatFileSize(originalSize)} → Compressed: ${formatFileSize(compressedSize)}</p>
                             <p class="savings">Saved ${savings}% (${formatFileSize(originalSize - compressedSize)})</p>
                         </div>
                         <button class="btn-download" onclick="downloadCompressedPDF(${i})">
-                            <span class="btn-icon">â¬‡ï¸</span>
+                            <span class="btn-icon">⬇️</span>
                             Download
                         </button>
                     `;
@@ -265,7 +322,7 @@
                     errorCard.className = 'result-card error';
                     errorCard.innerHTML = `
                         <div class="result-info">
-                            <h3>âŒ ${file.name}</h3>
+                            <h3>❌ ${file.name}</h3>
                             <p>Failed to compress: ${error.message}</p>
                         </div>
                     `;
@@ -299,6 +356,7 @@
             return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + ' ' + sizes[i];
         }
     </script>
+    <script src="sidebar.js"></script>
 </body>
 
 </html>
