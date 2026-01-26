@@ -40,12 +40,47 @@
         content="Convert Word to PDF online free. Secure, fast, unlimited. No registration required.">
     <meta property="twitter:image" content="https://gtkrish85.github.io/free-tools/preview-image.png">
     <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Core Web Vitals Optimizations -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Preload critical CSS -->
+    <link rel="preload" href="converter-styles.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" as="style">
+
+    <!-- Critical CSS inline for faster FCP -->
+    <style>
+        /* Critical above-the-fold styles */
+        :root {
+            --bg-primary: #0f0f1a;
+            --text-primary: #fff
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            margin: 0
+        }
+
+        .gradient-text {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #1A4D2E, #2D6A4F, #D97706);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+    </style>
+
+    <!-- Stylesheets -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="converter-styles.css">
     <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="performance.css">
 
 
     <!-- WebApplication Schema with Rating -->
