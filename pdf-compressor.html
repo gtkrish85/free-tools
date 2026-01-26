@@ -1,9 +1,20 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Content Security Policy: Whitelist allowed sources to prevent injection attacks -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' data: https://gtkrish85.github.io/free-tools;
+        connect-src 'self' https://formspree.io https://www.google-analytics.com;
+        frame-src 'none';
+        object-src 'none';
+    ">
     <title>Free PDF Compressor - Reduce PDF File Size Online | Free Tools</title>
     <meta name="description"
         content="Compress PDF files online for free. Reduce PDF file size while maintaining quality. No registration required - 100% free PDF compression tool.">
@@ -41,13 +52,13 @@
 
             <div class="converter-card">
                 <div class="upload-zone" id="uploadZone">
-                    <div class="upload-icon">📄</div>
+                    <div class="upload-icon">ðŸ“„</div>
                     <h2>Drop your PDF here</h2>
                     <p>or click to browse - completely free online tool</p>
                     <p class="file-support">Supports PDF files (Max 50MB per file)</p>
                     <input type="file" id="fileInput" accept=".pdf" multiple hidden>
                     <button class="btn-primary" onclick="document.getElementById('fileInput').click()">
-                        <span class="btn-icon">📁</span>
+                        <span class="btn-icon">ðŸ“</span>
                         Browse PDF Files
                     </button>
                 </div>
@@ -66,7 +77,7 @@
                     </div>
 
                     <button class="btn-primary" id="compressBtn" onclick="compressPDFs()">
-                        <span class="btn-icon">🗜️</span>
+                        <span class="btn-icon">ðŸ—œï¸</span>
                         Compress PDFs
                     </button>
                 </div>
@@ -83,17 +94,17 @@
 
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">🗜️</div>
+                    <div class="feature-icon">ðŸ—œï¸</div>
                     <h3>Up to 90% Smaller</h3>
                     <p>Reduce PDF file size significantly while maintaining quality</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
+                    <div class="feature-icon">âš¡</div>
                     <h3>Batch Processing</h3>
                     <p>Compress multiple PDF files at once to save time</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
+                    <div class="feature-icon">ðŸ”’</div>
                     <h3>100% Private & Secure</h3>
                     <p>All compression happens in your browser - files never leave your device</p>
                 </div>
@@ -234,12 +245,12 @@
                     resultCard.className = 'result-card';
                     resultCard.innerHTML = `
                         <div class="result-info">
-                            <h3>✅ ${file.name}</h3>
-                            <p>Original: ${formatFileSize(originalSize)} → Compressed: ${formatFileSize(compressedSize)}</p>
+                            <h3>âœ… ${file.name}</h3>
+                            <p>Original: ${formatFileSize(originalSize)} â†’ Compressed: ${formatFileSize(compressedSize)}</p>
                             <p class="savings">Saved ${savings}% (${formatFileSize(originalSize - compressedSize)})</p>
                         </div>
                         <button class="btn-download" onclick="downloadCompressedPDF(${i})">
-                            <span class="btn-icon">⬇️</span>
+                            <span class="btn-icon">â¬‡ï¸</span>
                             Download
                         </button>
                     `;
@@ -254,7 +265,7 @@
                     errorCard.className = 'result-card error';
                     errorCard.innerHTML = `
                         <div class="result-info">
-                            <h3>❌ ${file.name}</h3>
+                            <h3>âŒ ${file.name}</h3>
                             <p>Failed to compress: ${error.message}</p>
                         </div>
                     `;

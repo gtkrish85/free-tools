@@ -1,9 +1,20 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Content Security Policy: Whitelist allowed sources to prevent injection attacks -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' data: https://gtkrish85.github.io/free-tools;
+        connect-src 'self' https://formspree.io https://www.google-analytics.com;
+        frame-src 'none';
+        object-src 'none';
+    ">
     <title>Free Coloring Pages - Download & Print | Free Tools</title>
     <meta name="description"
         content="Download free high-quality coloring pages for kids and adults. Mandalas, animals, space themes, and more. 100% free, printable PDF and PNG formats.">
@@ -192,41 +203,41 @@
     <nav id="sidebar" class="sidebar-nav">
         <div class="sidebar-header">
             <a href="index.html" class="sidebar-brand">
-                <span class="sidebar-logo-icon">🏹</span>
+                <span class="sidebar-logo-icon">ðŸ¹</span>
                 <span>Free Tools</span>
             </a>
             <button id="sidebarToggle" class="sidebar-toggle-btn">
-                <span>◀</span>
+                <span>â—€</span>
             </button>
         </div>
 
         <div class="sidebar-menu">
             <a href="index.html" class="nav-item">
-                <span class="nav-icon">🏠</span>
+                <span class="nav-icon">ðŸ </span>
                 <span class="nav-text">Home</span>
             </a>
             <a href="tools-hub.html" class="nav-item">
-                <span class="nav-icon">🗣️</span>
+                <span class="nav-icon">ðŸ—£ï¸</span>
                 <span class="nav-text">Free Tools</span>
             </a>
             <a href="tools-hub.html" class="nav-item">
-                <span class="nav-icon">🎙️</span>
+                <span class="nav-icon">ðŸŽ™ï¸</span>
                 <span class="nav-text">Free Tools</span>
             </a>
             <a href="tools-hub.html" class="nav-item">
-                <span class="nav-icon">🛠️</span>
+                <span class="nav-icon">ðŸ› ï¸</span>
                 <span class="nav-text">Tools</span>
             </a>
             <a href="coloring-pages.html" class="nav-item active">
-                <span class="nav-icon">🎨</span>
+                <span class="nav-icon">ðŸŽ¨</span>
                 <span class="nav-text">Coloring</span>
             </a>
             <a href="directory.html" class="nav-item">
-                <span class="nav-icon">👥</span>
+                <span class="nav-icon">ðŸ‘¥</span>
                 <span class="nav-text">Community</span>
             </a>
             <a href="free-tools/blog/index.html" class="nav-item">
-                <span class="nav-icon">📰</span>
+                <span class="nav-icon">ðŸ“°</span>
                 <span class="nav-text">Blog</span>
             </a>
         </div>
@@ -241,7 +252,7 @@
 
     <!-- Mobile Header -->
     <div class="mobile-top-bar" style="display: none;">
-        <button id="mobileMenuBtn" class="mobile-menu-btn">☰</button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn">â˜°</button>
         <a href="index.html" class="mobile-logo">Free Tools</a>
         <div style="width: 24px;"></div> <!-- Spacer -->
     </div>
@@ -338,10 +349,10 @@
                     <div class="card-category">${img.cat}</div>
                     <div class="action-buttons">
                         <button onclick="downloadWithWatermark('assets/coloring/${img.file}', '${img.file}')" class="btn-download">
-                            <span>⬇️</span> Download
+                            <span>â¬‡ï¸</span> Download
                         </button>
                         <button onclick="printImage('assets/coloring/${img.file}')" class="btn-print">
-                            <span>🖨️</span> Print
+                            <span>ðŸ–¨ï¸</span> Print
                         </button>
                     </div>
                 `;
@@ -375,7 +386,7 @@
                         ctx.font = `bold ${Math.max(12, img.width * 0.02)}px Arial`;
                         ctx.fillStyle = "#cccccc";
                         ctx.textAlign = "right";
-                        ctx.fillText("© gtkrish85", img.width - 20, img.height - 20);
+                        ctx.fillText("Â© gtkrish85", img.width - 20, img.height - 20);
 
                         // 2. "Invisible" Steganography-like pixel (simplified)
                         // We draw a tiny almost-white text in the very top left corner

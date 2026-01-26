@@ -1,9 +1,20 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Content Security Policy: Whitelist allowed sources to prevent injection attacks -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' data: https://gtkrish85.github.io/free-tools;
+        connect-src 'self' https://formspree.io https://www.google-analytics.com;
+        frame-src 'none';
+        object-src 'none';
+    ">
     <title>Free Text to Speech Converter - Online TTS Tool | Free Tools</title>
     <meta name="description"
         content="Convert text to speech online for free. Natural-sounding voices with adjustable speed and pitch. No registration required - 100% free TTS tool.">
@@ -219,19 +230,19 @@
 
                 <div class="action-buttons">
                     <button class="btn-primary" id="speakBtn" onclick="speakText()">
-                        <span class="btn-icon">🎤</span>
+                        <span class="btn-icon">ðŸŽ¤</span>
                         Speak Text
                     </button>
                     <button class="btn-secondary" id="pauseBtn" onclick="pauseSpeech()" style="display: none;">
-                        <span class="btn-icon">⏸️</span>
+                        <span class="btn-icon">â¸ï¸</span>
                         Pause
                     </button>
                     <button class="btn-secondary" id="stopBtn" onclick="stopSpeech()" style="display: none;">
-                        <span class="btn-icon">⏹️</span>
+                        <span class="btn-icon">â¹ï¸</span>
                         Stop
                     </button>
                     <button class="btn-secondary" onclick="clearText()">
-                        <span class="btn-icon">🗑️</span>
+                        <span class="btn-icon">ðŸ—‘ï¸</span>
                         Clear
                     </button>
                 </div>
@@ -239,17 +250,17 @@
 
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">🎙️</div>
+                    <div class="feature-icon">ðŸŽ™ï¸</div>
                     <h3>Natural Voices</h3>
                     <p>Multiple voice options with natural-sounding speech synthesis</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">⚙️</div>
+                    <div class="feature-icon">âš™ï¸</div>
                     <h3>Customizable</h3>
                     <p>Adjust speed and pitch to match your preferences</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
+                    <div class="feature-icon">ðŸ”’</div>
                     <h3>100% Private</h3>
                     <p>All processing happens in your browser - your text stays private</p>
                 </div>
@@ -360,10 +371,10 @@
         function pauseSpeech() {
             if (synth.speaking && !synth.paused) {
                 synth.pause();
-                document.getElementById('pauseBtn').innerHTML = '<span class="btn-icon">▶️</span> Resume';
+                document.getElementById('pauseBtn').innerHTML = '<span class="btn-icon">â–¶ï¸</span> Resume';
             } else if (synth.paused) {
                 synth.resume();
-                document.getElementById('pauseBtn').innerHTML = '<span class="btn-icon">⏸️</span> Pause';
+                document.getElementById('pauseBtn').innerHTML = '<span class="btn-icon">â¸ï¸</span> Pause';
             }
         }
 

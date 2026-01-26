@@ -1,9 +1,20 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Content Security Policy: Whitelist allowed sources to prevent injection attacks -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' data: https://gtkrish85.github.io/free-tools;
+        connect-src 'self' https://formspree.io https://www.google-analytics.com;
+        frame-src 'none';
+        object-src 'none';
+    ">
     <title>Free Online Tools - PDF, Image, Text & Developer Tools | Free Tools</title>
     <meta name="description"
         content="Access 40+ free online tools for PDF conversion, image editing, text processing, and development. No registration required - 100% free tools for everyone.">
@@ -211,41 +222,41 @@
     <nav id="sidebar" class="sidebar-nav">
         <div class="sidebar-header">
             <a href="index.html" class="sidebar-brand">
-                <span class="sidebar-logo-icon">🏹</span>
+                <span class="sidebar-logo-icon">ðŸ¹</span>
                 <span>Free Tools</span>
             </a>
             <button id="sidebarToggle" class="sidebar-toggle-btn">
-                <span>◀</span>
+                <span>â—€</span>
             </button>
         </div>
 
         <div class="sidebar-menu">
             <a href="index.html" class="nav-item">
-                <span class="nav-icon">🏠</span>
+                <span class="nav-icon">ðŸ </span>
                 <span class="nav-text">Home</span>
             </a>
             <a href="tools-hub.html" class="nav-item">
-                <span class="nav-icon">🗣️</span>
+                <span class="nav-icon">ðŸ—£ï¸</span>
                 <span class="nav-text">Free Tools</span>
             </a>
             <a href="tools-hub.html" class="nav-item">
-                <span class="nav-icon">🎙️</span>
+                <span class="nav-icon">ðŸŽ™ï¸</span>
                 <span class="nav-text">Free Tools</span>
             </a>
             <a href="tools-hub.html" class="nav-item active">
-                <span class="nav-icon">🛠️</span>
+                <span class="nav-icon">ðŸ› ï¸</span>
                 <span class="nav-text">Tools</span>
             </a>
             <a href="coloring-pages.html" class="nav-item">
-                <span class="nav-icon">🎨</span>
+                <span class="nav-icon">ðŸŽ¨</span>
                 <span class="nav-text">Coloring</span>
             </a>
             <a href="directory.html" class="nav-item">
-                <span class="nav-icon">👥</span>
+                <span class="nav-icon">ðŸ‘¥</span>
                 <span class="nav-text">Community</span>
             </a>
             <a href="blog/index.html" class="nav-item">
-                <span class="nav-icon">📰</span>
+                <span class="nav-icon">ðŸ“°</span>
                 <span class="nav-text">Blog</span>
             </a>
         </div>
@@ -260,7 +271,7 @@
 
     <!-- Mobile Header -->
     <div class="mobile-top-bar" style="display: none;">
-        <button id="mobileMenuBtn" class="mobile-menu-btn">☰</button>
+        <button id="mobileMenuBtn" class="mobile-menu-btn">â˜°</button>
         <a href="index.html" class="mobile-logo">Free Tools</a>
         <div style="width: 24px;"></div> <!-- Spacer -->
     </div>
@@ -298,39 +309,39 @@
                     <div class="stat-label">Registration Required</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number">🔒</div>
+                    <div class="stat-number">ðŸ”’</div>
                     <div class="stat-label">Private & Secure</div>
                 </div>
             </div>
 
             <!-- Search -->
             <div class="search-box">
-                <span class="search-icon">🔍</span>
+                <span class="search-icon">ðŸ”</span>
                 <input type="text" id="searchInput" placeholder="Search for a tool...">
             </div>
 
             <!-- Document Converters -->
             <div class="category-section">
                 <div class="category-header">
-                    <span class="category-icon">📄</span>
+                    <span class="category-icon">ðŸ“„</span>
                     <h2>Document Converters</h2>
                 </div>
                 <div class="tools-grid">
                     <a href="word-to-pdf.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">📝</span>
+                        <span class="tool-icon">ðŸ“</span>
                         <h3>Word to PDF</h3>
                         <p>Convert Word documents (DOCX, DOC) to PDF format instantly</p>
                         <span class="tool-badge live">Live</span>
                     </a>
                     <a href="pdf-to-word.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">📄</span>
+                        <span class="tool-icon">ðŸ“„</span>
                         <h3>PDF to Word</h3>
                         <p>Convert PDF files back to editable Word documents</p>
                         <span class="tool-badge live">Live</span>
                     </a>
 
                     <a href="html-to-pdf.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🌐</span>
+                        <span class="tool-icon">ðŸŒ</span>
                         <h3>HTML to PDF</h3>
                         <p>Convert web pages and HTML to PDF format</p>
                         <span class="tool-badge live">Live</span>
@@ -341,12 +352,12 @@
             <!-- Image Tools -->
             <div class="category-section">
                 <div class="category-header">
-                    <span class="category-icon">🖼️</span>
+                    <span class="category-icon">ðŸ–¼ï¸</span>
                     <h2>Image Tools</h2>
                 </div>
                 <div class="tools-grid">
                     <a href="image-compressor.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🗜️</span>
+                        <span class="tool-icon">ðŸ—œï¸</span>
                         <h3>Image Compressor</h3>
                         <p>Reduce image file size without losing quality</p>
                         <span class="tool-badge live">Live</span>
@@ -358,13 +369,13 @@
             <!-- PDF Tools -->
             <div class="category-section">
                 <div class="category-header">
-                    <span class="category-icon">📕</span>
+                    <span class="category-icon">ðŸ“•</span>
                     <h2>PDF Tools</h2>
                 </div>
                 <div class="tools-grid">
 
                     <a href="pdf-compressor.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🗜️</span>
+                        <span class="tool-icon">ðŸ—œï¸</span>
                         <h3>PDF Compressor</h3>
                         <p>Reduce PDF file size while maintaining quality</p>
                         <span class="tool-badge live">Live</span>
@@ -376,36 +387,36 @@
             <!-- Text Tools -->
             <div class="category-section">
                 <div class="category-header">
-                    <span class="category-icon">📝</span>
+                    <span class="category-icon">ðŸ“</span>
                     <h2>Text & Writing Tools</h2>
                 </div>
                 <div class="tools-grid">
                     <a href="text-to-speech.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🎤</span>
+                        <span class="tool-icon">ðŸŽ¤</span>
                         <h3>Text to Speech</h3>
                         <p>Convert text to natural-sounding speech with customizable voices</p>
                         <span class="tool-badge live">Live</span>
                     </a>
                     <a href="word-counter.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🔢</span>
+                        <span class="tool-icon">ðŸ”¢</span>
                         <h3>Word Counter</h3>
                         <p>Count words, characters, sentences, and paragraphs</p>
                         <span class="tool-badge live">Live</span>
                     </a>
                     <a href="case-converter.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🔤</span>
+                        <span class="tool-icon">ðŸ”¤</span>
                         <h3>Case Converter</h3>
                         <p>Convert text to UPPER, lower, Title, camelCase, snake_case</p>
                         <span class="tool-badge live">Live</span>
                     </a>
                     <a href="lorem-ipsum-generator.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">📜</span>
+                        <span class="tool-icon">ðŸ“œ</span>
                         <h3>Lorem Ipsum Generator</h3>
                         <p>Generate placeholder text for your designs</p>
                         <span class="tool-badge live">Live</span>
                     </a>
                     <a href="diff-checker.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🔍</span>
+                        <span class="tool-icon">ðŸ”</span>
                         <h3>Diff Checker</h3>
                         <p>Compare two text files and see differences</p>
                         <span class="tool-badge live">Live</span>
@@ -416,7 +427,7 @@
             <!-- Developer Tools -->
             <div class="category-section">
                 <div class="category-header">
-                    <span class="category-icon">💻</span>
+                    <span class="category-icon">ðŸ’»</span>
                     <h2>Developer Tools</h2>
                 </div>
                 <div class="tools-grid">
@@ -428,37 +439,37 @@
                     </a>
 
                     <a href="base64-encoder.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🔐</span>
+                        <span class="tool-icon">ðŸ”</span>
                         <h3>Base64 Encoder</h3>
                         <p>Encode and decode Base64 strings</p>
                         <span class="tool-badge live">Live</span>
                     </a>
                     <a href="url-encoder.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🔗</span>
+                        <span class="tool-icon">ðŸ”—</span>
                         <h3>URL Encoder</h3>
                         <p>Encode and decode URL parameters</p>
                         <span class="tool-badge live">Live</span>
                     </a>
                     <a href="html-encoder.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🏷️</span>
+                        <span class="tool-icon">ðŸ·ï¸</span>
                         <h3>HTML Encoder</h3>
                         <p>Encode and decode HTML entities</p>
                         <span class="tool-badge live">Live</span>
                     </a>
                     <a href="hash-generator.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">#️⃣</span>
+                        <span class="tool-icon">#ï¸âƒ£</span>
                         <h3>MD5 Hash Generator</h3>
                         <p>Generate MD5 hashes from text</p>
                         <span class="tool-badge live">Live</span>
                     </a>
                     <a href="hash-generator.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🔒</span>
+                        <span class="tool-icon">ðŸ”’</span>
                         <h3>SHA256 Generator</h3>
                         <p>Generate SHA-256 hashes from text</p>
                         <span class="tool-badge live">Live</span>
                     </a>
                     <a href="uuid-generator.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🆔</span>
+                        <span class="tool-icon">ðŸ†”</span>
                         <h3>UUID Generator</h3>
                         <p>Generate unique identifiers (UUID/GUID)</p>
                         <span class="tool-badge live">Live</span>
@@ -469,12 +480,12 @@
             <!-- Color & Design Tools -->
             <div class="category-section">
                 <div class="category-header">
-                    <span class="category-icon">🎨</span>
+                    <span class="category-icon">ðŸŽ¨</span>
                     <h2>Color & Design Tools</h2>
                 </div>
                 <div class="tools-grid">
                     <a href="color-picker.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🎨</span>
+                        <span class="tool-icon">ðŸŽ¨</span>
                         <h3>Color Picker</h3>
                         <p>Extract colors from images and get hex codes</p>
                         <span class="tool-badge live">Live</span>
@@ -482,14 +493,14 @@
 
 
                     <a href="qr-code-generator.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">📱</span>
+                        <span class="tool-icon">ðŸ“±</span>
                         <h3>QR Code Generator</h3>
                         <p>Create QR codes for URLs, text, and more</p>
                         <span class="tool-badge live">Live</span>
                     </a>
 
                     <a href="coloring-pages.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🖌️</span>
+                        <span class="tool-icon">ðŸ–Œï¸</span>
                         <h3>Coloring Pages</h3>
                         <p>Download and print free coloring sheets for kids and adults</p>
                         <span class="tool-badge live"
@@ -502,12 +513,12 @@
             <!-- Security Tools -->
             <div class="category-section">
                 <div class="category-header">
-                    <span class="category-icon">🔐</span>
+                    <span class="category-icon">ðŸ”</span>
                     <h2>Security Tools</h2>
                 </div>
                 <div class="tools-grid">
                     <a href="password-generator.html" class="tool-card" style="text-decoration: none;">
-                        <span class="tool-icon">🔑</span>
+                        <span class="tool-icon">ðŸ”‘</span>
                         <h3>Password Generator</h3>
                         <p>Generate strong, secure passwords</p>
                         <span class="tool-badge live">Live</span>

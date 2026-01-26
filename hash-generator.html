@@ -1,9 +1,20 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Content Security Policy: Whitelist allowed sources to prevent injection attacks -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com;
+        style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+        font-src 'self' https://fonts.gstatic.com;
+        img-src 'self' data: https://gtkrish85.github.io/free-tools;
+        connect-src 'self' https://formspree.io https://www.google-analytics.com;
+        frame-src 'none';
+        object-src 'none';
+    ">
     <title>Hash Generator (MD5, SHA256) - Online Tool | Free Tools</title>
     <meta name="description"
         content="Generate MD5, SHA1, SHA256, and SHA512 hashes from string input. 100% free online hash generator.">
@@ -140,7 +151,7 @@
                 navigator.clipboard.writeText(el.value);
                 const btn = el.nextElementSibling;
                 const original = btn.innerText;
-                btn.innerText = '✓';
+                btn.innerText = 'âœ“';
                 setTimeout(() => btn.innerText = original, 1000);
             }
         }
