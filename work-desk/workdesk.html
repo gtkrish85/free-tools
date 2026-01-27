@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite Work Desk</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --panel-bg: #ffffff;
+            --accent: #2563eb;
+            --text: #1e293b;
+            --border: #cbd5e1;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+        }
+
+        /* Layout */
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        /* Toolbar */
+        #toolbar {
+            height: 60px;
+            background: var(--panel-bg);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            z-index: 10;
+            overflow-x: auto;
+        }
+
+        .tool-group {
+            display: flex;
+            gap: 8px;
+            padding-right: 15px;
+            border-right: 1px solid var(--border);
+            align-items: center;
+        }
+
+        .tool-group:last-child {
+            border-right: none;
+        }
+
+        button {
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+
+        button:hover {
+            background: #f8fafc;
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        button.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        input[type="color"] {
+            border: none;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            background: none;
+        }
+
+        /* Property Bar (Contextual) */
+        #property-bar {
+            height: 40px;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 15px;
+            font-size: 13px;
+            display: none; /* Hidden by default */
+        }
+        
+        #property-bar.visible {
+            display: flex;
+        }
+
+        /* Canvas Area */
+        #canvas-container {
+            flex-grow: 1;
+            position: relative;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            cursor: default;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        /* Floating Helper */
+        .helper-text {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #64748b;
+            pointer-events: none;
+            border: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div id="toolbar">
+        <div class="tool-group">
+            <button onclick="document.getElementById('fileInput').click()">📁 Import Image</button>
+            <input type="file" id="fileInput" accept="image/*" style="display: none" onchange="handleImageUpload(this)">
+            <button onclick="triggerPaste()">📋 Paste (Ctrl+V)</button>
+        </div>
+
+        <div class="tool-group">
+            <button id="btn-select" class="active" onclick="setMode('select')">👆 Select/Move</button>
+            <button id="btn-pan" onclick="setMode('pan')">✋ Pan Desk</button>
+            <button id="btn-crop" onclick="startCropMode()">✂️ Crop</button>
+        </div>
+
+        <div class="tool-group">
+            <button onclick="addText()">T Text</button>
+            <button onclick="addBubble()">💬 Bubble</button>
+        </div>
+
+        <div class="tool-group">
+            <button onclick="zoom(1.1)">🔍 +</button>
+            <button onclick="zoom(0.9)">🔍 -</button>
+            <button onclick="resetView()">Example View</button>
+        </div>
+
+        <div class="tool-group">
+            <button onclick="saveWorkspace()">💾 Save</button>
+            <button onclick="loadWorkspace()">📂 Load</button>
+            <button onclick="downloadCanvas()">🖼️ PNG</button>
+            <button onclick="clearCanvas()" style="color: #ef4444; border-color: #fee2e2;">🗑️ Clear</button>
+        </div>
+    </div>
+
+    <div id="property-bar">
+        <span><b>Edit Selected:</b></span>
+        <label>Text/Border Color: <input type="color" id="color-picker" onchange="updateSelectedProp('color', this.value)"></label>
+        <label>Bubble Fill: <input type="color" id="fill-picker" value="#ffffff" onchange="updateSelectedProp('fill', this.value)"></label>
+        <button onclick="deleteSelected()">Delete Object</button>
+        <button onclick="bringToFront()">To Front</button>
+        <button onclick="sendToBack()">To Back</button>
+    </div>
+
+    <div id="canvas-container">
+        <canvas id="mainCanvas"></canvas>
+        <div class="helper-text">
+            Scroll to Zoom • Middle Click to Pan • Click & Drag to Move Objects
+        </div>
+    </div>
+</div>
+
+<script>
+/**
+ * CORE STATE
+ */
+const canvas = document.getElementById('mainCanvas');
+const ctx = canvas.getContext('2d');
+const container = document.getElementById('canvas-container');
+
+// View State
+let view = { x: 0, y: 0, scale: 1 };
+let isDragging = false;
+let startDrag = { x: 0, y: 0 };
+
+// App State
+let objects = []; // { id, type, x, y, w, h, ...props }
+let selection = null; // ID of selected object
+let mode = 'select'; // select, pan, crop
+let cropStart = null; // {x, y} for cropping box
+
+// Defaults
+const TEXT_DEFAULT = { type: 'text', text: 'Double click to edit', color: '#000000', font: '20px Arial' };
+const BUBBLE_DEFAULT = { type: 'bubble', text: 'Hello!', color: '#000000', fill: '#ffffff', w: 150, h: 80 };
+
+/**
+ * INITIALIZATION & EVENTS
+ */
+function resizeCanvas() {
+    canvas.width = container.clientWidth;
+    canvas.height = container.clientHeight;
+    draw();
+}
+
+window.addEventListener('resize', resizeCanvas);
+window.addEventListener('load', () => { resizeCanvas(); resetView(); });
+
+// Mouse Events
+canvas.addEventListener('mousedown', handleMouseDown);
+canvas.addEventListener('mousemove', handleMouseMove);
+canvas.addEventListener('mouseup', handleMouseUp);
+canvas.addEventListener('wheel', handleWheel);
+canvas.addEventListener('dblclick', handleDoubleClick);
+
+// Paste Event
+window.addEventListener('paste', (e) => {
+    const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+    for (let index in items) {
+        const item = items[index];
+        if (item.kind === 'file') {
+            const blob = item.getAsFile();
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => addObject({ 
+                    type: 'image', img: img, w: img.width, h: img.height, 
+                    // Center on screen
+                    x: (-view.x + canvas.width/2)/view.scale - img.width/2,
+                    y: (-view.y + canvas.height/2)/view.scale - img.height/2
+                });
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(blob);
+        }
+    }
+});
+
+/**
+ * CORE LOGIC
+ */
+
+function draw() {
+    // 1. Clear Screen
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.save();
+    
+    // 2. Apply View Transform (Pan & Zoom)
+    ctx.translate(view.x, view.y);
+    ctx.scale(view.scale, view.scale);
+
+    // 3. Draw Objects
+    objects.forEach(obj => {
+        ctx.save();
+        // Draw object content
+        if (obj.type === 'image') {
+            ctx.drawImage(obj.img, obj.x, obj.y, obj.w, obj.h);
+        } else if (obj.type === 'text') {
+            ctx.font = obj.font;
+            ctx.fillStyle = obj.color;
+            ctx.fillText(obj.text, obj.x, obj.y + 20); // Baseline adj
+            // Store size for hit detection
+            const metrics = ctx.measureText(obj.text);
+            obj.w = metrics.width;
+            obj.h = parseInt(obj.font, 10);
+        } else if (obj.type === 'bubble') {
+            drawBubble(ctx, obj.x, obj.y, obj.w, obj.h, obj.fill, obj.color);
+            // Text inside bubble
+            ctx.fillStyle = obj.color;
+            ctx.font = '14px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(obj.text, obj.x + obj.w/2, obj.y + obj.h/2);
+        }
+
+        // 4. Draw Selection Box
+        if (selection === obj.id && mode !== 'crop') {
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 2 / view.scale;
+            ctx.strokeRect(obj.x - 5, obj.y - 5, obj.w + 10, obj.h + 10);
+            
+            // Draw Resize Handle (Bottom Right)
+            ctx.fillStyle = '#2563eb';
+            ctx.fillRect(obj.x + obj.w - 5, obj.y + obj.h - 5, 10, 10);
+        }
+        ctx.restore();
+    });
+
+    // 5. Draw Crop Overlay
+    if (mode === 'crop' && isDragging && cropStart) {
+        // We are drawing the crop rect
+        // (Calculated in mouse move)
+    }
+
+    ctx.restore();
+    
+    // UI Updates
+    updatePropertyBar();
+}
+
+function drawBubble(ctx, x, y, w, h, fill, stroke) {
+    const r = 10;
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + 20, y + h); // Tail start
+    ctx.lineTo(x + 5, y + h + 15); // Tail tip
+    ctx.lineTo(x + 10, y + h); // Tail end
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+}
+
+/**
+ * INTERACTION HANDLERS
+ */
+
+function handleMouseDown(e) {
+    const { x, y } = getMousePos(e);
+    isDragging = true;
+    startDrag = { x, y, clientX: e.clientX, clientY: e.clientY };
+
+    // Middle click is always Pan
+    if (e.button === 1 || mode === 'pan') {
+        return; 
+    }
+
+    if (mode === 'crop') {
+        cropStart = { x, y };
+        return;
+    }
+
+    if (mode === 'select') {
+        // Check resize handle first if selected
+        if (selection) {
+            const selObj = objects.find(o => o.id === selection);
+            if (selObj && hitTestHandle(x, y, selObj)) {
+                mode = 'resizing';
+                return;
+            }
+        }
+
+        // Check object hit (reverse order for z-index)
+        const hitId = objects.slice().reverse().find(o => hitTest(x, y, o))?.id;
+        
+        if (hitId) {
+            selection = hitId;
+            // Move object logic handled in mousemove
+        } else {
+            selection = null;
+            // If clicked empty space, switch to pan temporarily? No, standard is deselect.
+        }
+    }
+    draw();
+}
+
+function handleMouseMove(e) {
+    if (!isDragging) return;
+
+    const { x, y } = getMousePos(e); // World coords
+    const dx = e.clientX - startDrag.clientX; // Screen coords delta
+    const dy = e.clientY - startDrag.clientY;
+
+    if (e.button === 1 || mode === 'pan') {
+        view.x += dx;
+        view.y += dy;
+        startDrag.clientX = e.clientX;
+        startDrag.clientY = e.clientY;
+        draw();
+        return;
+    }
+
+    if (mode === 'crop' && cropStart) {
+        draw(); // Clear old rect
+        ctx.save();
+        ctx.translate(view.x, view.y);
+        ctx.scale(view.scale, view.scale);
+        ctx.strokeStyle = 'red';
+        ctx.lineWidth = 2 / view.scale;
+        ctx.setLineDash([5, 5]);
+        ctx.strokeRect(cropStart.x, cropStart.y, x - cropStart.x, y - cropStart.y);
+        ctx.restore();
+        return;
+    }
+
+    if (mode === 'resizing' && selection) {
+        const obj = objects.find(o => o.id === selection);
+        obj.w = Math.max(20, x - obj.x);
+        obj.h = Math.max(20, y - obj.y);
+        draw();
+        return;
+    }
+
+    if (mode === 'select' && selection) {
+        const obj = objects.find(o => o.id === selection);
+        obj.x += dx / view.scale;
+        obj.y += dy / view.scale;
+        startDrag.clientX = e.clientX;
+        startDrag.clientY = e.clientY;
+        draw();
+    }
+}
+
+function handleMouseUp(e) {
+    const { x, y } = getMousePos(e);
+    
+    if (mode === 'crop' && cropStart) {
+        // Perform Crop
+        const w = x - cropStart.x;
+        const h = y - cropStart.y;
+        if (Math.abs(w) > 10 && Math.abs(h) > 10) {
+            performCrop(cropStart.x, cropStart.y, w, h);
+        }
+        cropStart = null;
+        setMode('select'); // Auto exit crop
+    } else if (mode === 'resizing') {
+        setMode('select');
+    }
+
+    isDragging = false;
+    draw();
+}
+
+function handleWheel(e) {
+    e.preventDefault();
+    const zoomIntensity = 0.1;
+    const direction = e.deltaY < 0 ? 1 : -1;
+    const factor = 1 + (zoomIntensity * direction);
+    zoom(factor, e.clientX, e.clientY);
+}
+
+function handleDoubleClick(e) {
+    const { x, y } = getMousePos(e);
+    const hitObj = objects.slice().reverse().find(o => hitTest(x, y, o));
+    if (hitObj && (hitObj.type === 'text' || hitObj.type === 'bubble')) {
+        const newText = prompt("Edit Text:", hitObj.text);
+        if (newText !== null) {
+            hitObj.text = newText;
+            draw();
+        }
+    }
+}
+
+/**
+ * ACTIONS & HELPERS
+ */
+
+function getMousePos(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+        x: (e.clientX - rect.left - view.x) / view.scale,
+        y: (e.clientY - rect.top - view.y) / view.scale
+    };
+}
+
+function hitTest(x, y, obj) {
+    return x >= obj.x && x <= obj.x + obj.w && y >= obj.y && y <= obj.y + obj.h;
+}
+
+function hitTestHandle(x, y, obj) {
+    // Bottom right corner handle
+    const padding = 10 / view.scale;
+    return x >= (obj.x + obj.w - padding) && x <= (obj.x + obj.w + padding) &&
+           y >= (obj.y + obj.h - padding) && y <= (obj.y + obj.h + padding);
+}
+
+function zoom(factor, cx, cy) {
+    if (!cx) { cx = canvas.width / 2; cy = canvas.height / 2; }
+    
+    // Zoom towards mouse pointer logic
+    const wx = (cx - view.x) / view.scale;
+    const wy = (cy - view.y) / view.scale;
+
+    view.scale *= factor;
+    
+    view.x = cx - wx * view.scale;
+    view.y = cy - wy * view.scale;
+    draw();
+}
+
+function performCrop(x, y, w, h) {
+    // Normalize rect (handle negative width/height dragging)
+    const rx = w < 0 ? x + w : x;
+    const ry = h < 0 ? y + h : y;
+    const rw = Math.abs(w);
+    const rh = Math.abs(h);
+
+    // Find the image under this crop area (simple version: crop the selected image only)
+    // OR create a new image from the canvas area. Let's do a true crop of the underlying image.
+    if (!selection) {
+        alert("Please select an image to crop first.");
+        return;
+    }
+    const obj = objects.find(o => o.id === selection);
+    if (!obj || obj.type !== 'image') {
+        alert("Selected object is not an image.");
+        return;
+    }
+
+    // Calculate crop relative to image
+    const relX = rx - obj.x;
+    const relY = ry - obj.y;
+
+    // Create temp canvas to crop
+    const tempCanvas = document.createElement('canvas');
+    const tCtx = tempCanvas.getContext('2d');
+    tempCanvas.width = rw;
+    tempCanvas.height = rh;
+
+    // Draw slice
+    // drawImage params: source, sx, sy, sw, sh, dx, dy, dw, dh
+    // We need to map visual coords back to original image scale
+    const scaleX = obj.img.naturalWidth / obj.w;
+    const scaleY = obj.img.naturalHeight / obj.h;
+
+    tCtx.drawImage(
+        obj.img, 
+        relX * scaleX, relY * scaleY, rw * scaleX, rh * scaleY,
+        0, 0, rw, rh
+    );
+
+    // Replace image source
+    const newImg = new Image();
+    newImg.onload = () => {
+        obj.img = newImg;
+        obj.w = rw;
+        obj.h = rh;
+        obj.x = rx; // Move to where crop started
+        obj.y = ry;
+        draw();
+    };
+    newImg.src = tempCanvas.toDataURL();
+}
+
+function addObject(obj) {
+    obj.id = Date.now() + Math.random();
+    objects.push(obj);
+    selection = obj.id;
+    draw();
+}
+
+function handleImageUpload(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = () => addObject({ 
+                type: 'image', img: img, w: img.width, h: img.height, 
+                x: (-view.x + 100)/view.scale, y: (-view.y + 100)/view.scale 
+            });
+            img.src = e.target.result;
+        }
+        reader.readAsDataURL(input.files[0]);
+    }
+    input.value = ''; // Reset
+}
+
+function addText() {
+    const obj = { ...TEXT_DEFAULT, x: (-view.x + 150)/view.scale, y: (-view.y + 150)/view.scale };
+    addObject(obj);
+}
+
+function addBubble() {
+    const obj = { ...BUBBLE_DEFAULT, x: (-view.x + 200)/view.scale, y: (-view.y + 200)/view.scale };
+    addObject(obj);
+}
+
+function setMode(newMode) {
+    mode = newMode;
+    document.querySelectorAll('#toolbar button').forEach(b => b.classList.remove('active'));
+    if (newMode === 'select') document.getElementById('btn-select').classList.add('active');
+    if (newMode === 'pan') document.getElementById('btn-pan').classList.add('active');
+    if (newMode === 'crop') document.getElementById('btn-crop').classList.add('active');
+    
+    canvas.style.cursor = newMode === 'pan' ? 'grab' : (newMode === 'crop' ? 'crosshair' : 'default');
+}
+
+function updateSelectedProp(prop, val) {
+    if (!selection) return;
+    const obj = objects.find(o => o.id === selection);
+    obj[prop] = val;
+    draw();
+}
+
+function deleteSelected() {
+    if (selection) {
+        objects = objects.filter(o => o.id !== selection);
+        selection = null;
+        draw();
+    }
+}
+
+function bringToFront() {
+    if (!selection) return;
+    const idx = objects.findIndex(o => o.id === selection);
+    if (idx > -1) {
+        const obj = objects.splice(idx, 1)[0];
+        objects.push(obj);
+        draw();
+    }
+}
+
+function sendToBack() {
+    if (!selection) return;
+    const idx = objects.findIndex(o => o.id === selection);
+    if (idx > -1) {
+        const obj = objects.splice(idx, 1)[0];
+        objects.unshift(obj);
+        draw();
+    }
+}
+
+function updatePropertyBar() {
+    const bar = document.getElementById('property-bar');
+    if (selection) {
+        bar.classList.add('visible');
+    } else {
+        bar.classList.remove('visible');
+    }
+}
+
+function resetView() {
+    view = { x: 0, y: 0, scale: 1 };
+    draw();
+}
+
+function clearCanvas() {
+    if (confirm("Clear workspace?")) {
+        objects = [];
+        draw();
+    }
+}
+
+function triggerPaste() {
+    alert("Click anywhere on the canvas and press Ctrl+V to paste an image.");
+}
+
+/* PERSISTENCE */
+
+function saveWorkspace() {
+    // Serialize objects (Images need to be dataURLs)
+    // Since images are already DataURLs or loaded via src, we can save a simplified state
+    const data = objects.map(o => {
+        let serialized = { ...o };
+        if (o.type === 'image') {
+            serialized.imgSrc = o.img.src;
+            delete serialized.img; // remove DOM element
+        }
+        return serialized;
+    });
+    localStorage.setItem('workspace_data', JSON.stringify(data));
+    alert('Workspace saved!');
+}
+
+function loadWorkspace() {
+    const dataStr = localStorage.getItem('workspace_data');
+    if (!dataStr) return alert("No saved workspace found.");
+    
+    const data = JSON.parse(dataStr);
+    objects = [];
+    let loadedCount = 0;
+    
+    data.forEach(obj => {
+        if (obj.type === 'image') {
+            const img = new Image();
+            img.onload = () => {
+                obj.img = img;
+                loadedCount++;
+                if(loadedCount === data.filter(i => i.type === 'image').length) draw();
+            };
+            img.src = obj.imgSrc;
+            objects.push(obj);
+        } else {
+            objects.push(obj);
+        }
+    });
+    draw();
+}
+
+function downloadCanvas() {
+    // Determine bounds of all objects
+    if (objects.length === 0) return alert("Nothing to download");
+    
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    objects.forEach(o => {
+        minX = Math.min(minX, o.x);
+        minY = Math.min(minY, o.y);
+        maxX = Math.max(maxX, o.x + o.w);
+        maxY = Math.max(maxY, o.y + o.h);
+    });
+
+    // Add padding
+    const padding = 20;
+    minX -= padding; minY -= padding;
+    const w = maxX - minX + padding*2;
+    const h = maxY - minY + padding*2;
+
+    const tempCanvas = document.createElement('canvas');
+    tempCanvas.width = w;
+    tempCanvas.height = h;
+    const tCtx = tempCanvas.getContext('2d');
+
+    // Draw all objects shifted by minX/minY
+    tCtx.translate(-minX, -minY);
+    
+    objects.forEach(obj => {
+        if (obj.type === 'image') tCtx.drawImage(obj.img, obj.x, obj.y, obj.w, obj.h);
+        else if (obj.type === 'text') {
+            tCtx.font = obj.font;
+            tCtx.fillStyle = obj.color;
+            tCtx.fillText(obj.text, obj.x, obj.y + 20);
+        } else if (obj.type === 'bubble') {
+            drawBubble(tCtx, obj.x, obj.y, obj.w, obj.h, obj.fill, obj.color);
+            tCtx.fillStyle = obj.color;
+            tCtx.font = '14px Arial';
+            tCtx.textAlign = 'center';
+            tCtx.textBaseline = 'middle';
+            tCtx.fillText(obj.text, obj.x + obj.w/2, obj.y + obj.h/2);
+        }
+    });
+
+    const link = document.createElement('a');
+    link.download = 'workspace.png';
+    link.href = tempCanvas.toDataURL();
+    link.click();
+}
+</script>
+</body>
+</html>
