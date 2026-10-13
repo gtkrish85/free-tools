@@ -1,0 +1,117 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="white"/>
+
+  <!-- Dragonfly in Sky -->
+  <g transform="translate(620, 180) rotate(-20)">
+    <!-- Wings -->
+    <ellipse cx="-40" cy="-25" rx="45" ry="14" stroke="black" stroke-width="8" fill="white" transform="rotate(-30 -40 -25)"/>
+    <ellipse cx="-45" cy="5" rx="40" ry="12" stroke="black" stroke-width="8" fill="white" transform="rotate(-10 -45 5)"/>
+    <ellipse cx="40" cy="-25" rx="45" ry="14" stroke="black" stroke-width="8" fill="white" transform="rotate(30 40 -25)"/>
+    <ellipse cx="45" cy="5" rx="40" ry="12" stroke="black" stroke-width="8" fill="white" transform="rotate(10 45 5)"/>
+    <!-- Body & Tail -->
+    <ellipse cx="0" cy="-10" rx="14" ry="18" stroke="black" stroke-width="8" fill="white"/>
+    <path d="M0,8 L0,80" stroke="black" stroke-width="12" stroke-linecap="round"/>
+    <line x1="-8" y1="30" x2="8" y2="30" stroke="black" stroke-width="6"/>
+    <line x1="-8" y1="50" x2="8" y2="50" stroke="black" stroke-width="6"/>
+    <!-- Eyes -->
+    <circle cx="-10" cy="-22" r="8" stroke="black" stroke-width="6" fill="white"/>
+    <circle cx="10" cy="-22" r="8" stroke="black" stroke-width="6" fill="white"/>
+  </g>
+
+  <!-- Cattails & Reeds (Left) -->
+  <path d="M70,680 Q80,450 70,260" stroke="black" stroke-width="12" fill="none"/>
+  <!-- Cattail sausage top -->
+  <rect x="58" y="270" width="24" height="110" rx="12" stroke="black" stroke-width="10" fill="white"/>
+  <path d="M70,270 L70,240" stroke="black" stroke-width="8" stroke-linecap="round"/>
+
+  <path d="M120,690 Q140,500 130,330" stroke="black" stroke-width="12" fill="none"/>
+  <rect x="118" y="340" width="24" height="100" rx="12" stroke="black" stroke-width="10" fill="white"/>
+  <path d="M130,340 L130,310" stroke="black" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Reed blade leaves -->
+  <path d="M40,680 Q10,480 90,380" stroke="black" stroke-width="10" fill="none"/>
+  <path d="M130,690 Q180,520 160,400" stroke="black" stroke-width="10" fill="none"/>
+
+  <!-- Pond Ripples -->
+  <ellipse cx="400" cy="710" rx="360" ry="60" stroke="black" stroke-width="10" fill="none"/>
+  <ellipse cx="400" cy="725" rx="320" ry="45" stroke="black" stroke-width="8" fill="none"/>
+
+  <!-- Large Lily Pad -->
+  <path d="M220,680 C120,650 140,560 260,530 C380,500 560,510 650,560 C740,610 700,700 580,720 C480,735 340,730 290,695 L390,620 Z" stroke="black" stroke-width="16" fill="white" stroke-linejoin="round"/>
+  <!-- Lily pad veins -->
+  <path d="M390,620 Q280,590 200,600" stroke="black" stroke-width="8" fill="none"/>
+  <path d="M390,620 Q320,550 290,540" stroke="black" stroke-width="8" fill="none"/>
+  <path d="M390,620 Q480,540 540,535" stroke="black" stroke-width="8" fill="none"/>
+  <path d="M390,620 Q560,590 620,600" stroke="black" stroke-width="8" fill="none"/>
+  <path d="M390,620 Q500,680 540,710" stroke="black" stroke-width="8" fill="none"/>
+
+  <!-- Water Lily Flower (Right side of pad) -->
+  <g transform="translate(620, 560)">
+    <!-- Petals -->
+    <path d="M0,0 Q-40,-50 0,-90 Q40,-50 0,0" stroke="black" stroke-width="10" fill="white"/>
+    <path d="M-10,0 Q-70,-30 -50,-80 Q-20,-50 -10,0" stroke="black" stroke-width="10" fill="white"/>
+    <path d="M10,0 Q70,-30 50,-80 Q20,-50 10,0" stroke="black" stroke-width="10" fill="white"/>
+    <path d="M-20,0 Q-80,0 -80,-40 Q-40,-20 -20,0" stroke="black" stroke-width="10" fill="white"/>
+    <path d="M20,0 Q80,0 80,-40 Q40,-20 20,0" stroke="black" stroke-width="10" fill="white"/>
+    <circle cx="0" cy="-20" r="14" stroke="black" stroke-width="6" fill="white"/>
+  </g>
+
+  <!-- Frog Body Components -->
+  <!-- Left Back Leg & Foot -->
+  <path d="M260,420 Q160,420 180,520 Q200,580 280,570" stroke="black" stroke-width="15" fill="white" stroke-linecap="round"/>
+  <!-- Left Webbed Foot -->
+  <path d="M190,565 Q150,560 130,580 Q150,600 180,590 Q190,615 220,600 Q250,610 270,580 Z" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+
+  <!-- Right Back Leg & Foot -->
+  <path d="M540,420 Q640,420 620,520 Q600,580 520,570" stroke="black" stroke-width="15" fill="white" stroke-linecap="round"/>
+  <!-- Right Webbed Foot -->
+  <path d="M610,565 Q650,560 670,580 Q650,600 620,590 Q610,615 580,600 Q550,610 530,580 Z" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+
+  <!-- Belly & Torso -->
+  <ellipse cx="400" cy="460" rx="145" ry="125" stroke="black" stroke-width="16" fill="white"/>
+  <!-- Belly Inner Patch -->
+  <ellipse cx="400" cy="485" rx="95" ry="85" stroke="black" stroke-width="10" fill="white"/>
+  <!-- Belly Spots -->
+  <circle cx="360" cy="465" r="10" stroke="black" stroke-width="6" fill="none"/>
+  <circle cx="430" cy="455" r="14" stroke="black" stroke-width="6" fill="none"/>
+  <circle cx="390" cy="515" r="12" stroke="black" stroke-width="6" fill="none"/>
+
+  <!-- Front Arms / Hands resting down -->
+  <!-- Left Arm -->
+  <path d="M305,440 L300,555" stroke="black" stroke-width="14" stroke-linecap="round"/>
+  <path d="M300,555 Q270,570 260,560 M300,555 L295,585 M300,555 Q325,580 325,565" stroke="black" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Right Arm -->
+  <path d="M495,440 L500,555" stroke="black" stroke-width="14" stroke-linecap="round"/>
+  <path d="M500,555 Q530,570 540,560 M500,555 L505,585 M500,555 Q475,580 475,565" stroke="black" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Head Base -->
+  <ellipse cx="400" cy="300" rx="165" ry="110" stroke="black" stroke-width="16" fill="white"/>
+
+  <!-- Big Frog Eyes (Popping above head) -->
+  <!-- Left Eye Dome -->
+  <circle cx="315" cy="220" r="65" stroke="black" stroke-width="15" fill="white"/>
+  <circle cx="315" cy="220" r="45" stroke="black" stroke-width="10" fill="white"/>
+  <circle cx="320" cy="215" r="22" stroke="black" stroke-width="6" fill="black"/>
+  <circle cx="310" cy="205" r="8" fill="white"/>
+
+  <!-- Right Eye Dome -->
+  <circle cx="485" cy="220" r="65" stroke="black" stroke-width="15" fill="white"/>
+  <circle cx="485" cy="220" r="45" stroke="black" stroke-width="10" fill="white"/>
+  <circle cx="480" cy="215" r="22" stroke="black" stroke-width="6" fill="black"/>
+  <circle cx="470" cy="205" r="8" fill="white"/>
+
+  <!-- Nostrils -->
+  <circle cx="380" cy="275" r="5" stroke="black" stroke-width="6" fill="black"/>
+  <circle cx="420" cy="275" r="5" stroke="black" stroke-width="6" fill="black"/>
+
+  <!-- Giant Happy Smile -->
+  <path d="M280,310 Q400,390 520,310" stroke="black" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <!-- Smile Dimples -->
+  <path d="M270,300 Q280,310 275,325" stroke="black" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M530,300 Q520,310 525,325" stroke="black" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+  <!-- Rosy Cheeks -->
+  <ellipse cx="295" cy="340" rx="18" ry="10" stroke="black" stroke-width="6" fill="none"/>
+  <ellipse cx="505" cy="340" rx="18" ry="10" stroke="black" stroke-width="6" fill="none"/>
+</svg>

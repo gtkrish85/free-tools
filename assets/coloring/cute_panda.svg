@@ -1,0 +1,75 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="white"/>
+
+  <!-- Ground / Grass -->
+  <path d="M50,730 Q200,710 400,730 T750,720" stroke="black" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M120,730 L105,680 L135,720 L155,670 L165,725" stroke="black" stroke-width="10" fill="none" stroke-linejoin="round"/>
+  <path d="M640,725 L655,675 L675,720 L695,680 L705,725" stroke="black" stroke-width="10" fill="none" stroke-linejoin="round"/>
+
+  <!-- Bamboo Stalk Background -->
+  <path d="M680,720 L680,220 M710,720 L710,220" stroke="black" stroke-width="12" fill="none"/>
+  <!-- Bamboo joints -->
+  <path d="M670,360 H720 M670,500 H720 M670,640 H720" stroke="black" stroke-width="12" stroke-linecap="round"/>
+  <!-- Bamboo leaves -->
+  <path d="M680,360 Q620,340 590,390 Q630,400 680,375" stroke="black" stroke-width="10" fill="white"/>
+  <path d="M710,360 Q760,330 790,370 Q750,390 710,370" stroke="black" stroke-width="10" fill="white"/>
+  <path d="M680,500 Q610,480 580,520 Q630,530 680,510" stroke="black" stroke-width="10" fill="white"/>
+
+  <!-- Ears -->
+  <circle cx="280" cy="220" r="65" stroke="black" stroke-width="14" fill="white"/>
+  <circle cx="280" cy="220" r="35" stroke="black" stroke-width="10" fill="none"/>
+  <circle cx="520" cy="220" r="65" stroke="black" stroke-width="14" fill="white"/>
+  <circle cx="520" cy="220" r="35" stroke="black" stroke-width="10" fill="none"/>
+
+  <!-- Body -->
+  <ellipse cx="400" cy="540" rx="190" ry="170" stroke="black" stroke-width="15" fill="white"/>
+  <!-- Belly patch -->
+  <ellipse cx="400" cy="565" rx="125" ry="110" stroke="black" stroke-width="10" fill="white"/>
+
+  <!-- Feet / Lower Paws -->
+  <!-- Left Foot -->
+  <ellipse cx="245" cy="650" rx="75" ry="60" stroke="black" stroke-width="14" fill="white"/>
+  <circle cx="245" cy="660" r="30" stroke="black" stroke-width="8" fill="none"/>
+  <circle cx="215" cy="610" r="12" stroke="black" stroke-width="6" fill="none"/>
+  <circle cx="245" cy="600" r="12" stroke="black" stroke-width="6" fill="none"/>
+  <circle cx="275" cy="610" r="12" stroke="black" stroke-width="6" fill="none"/>
+
+  <!-- Right Foot -->
+  <ellipse cx="555" cy="650" rx="75" ry="60" stroke="black" stroke-width="14" fill="white"/>
+  <circle cx="555" cy="660" r="30" stroke="black" stroke-width="8" fill="none"/>
+  <circle cx="525" cy="610" r="12" stroke="black" stroke-width="6" fill="none"/>
+  <circle cx="555" cy="600" r="12" stroke="black" stroke-width="6" fill="none"/>
+  <circle cx="585" cy="610" r="12" stroke="black" stroke-width="6" fill="none"/>
+
+  <!-- Head -->
+  <ellipse cx="400" cy="330" rx="180" ry="155" stroke="black" stroke-width="15" fill="white"/>
+
+  <!-- Eye Patches -->
+  <ellipse cx="325" cy="325" rx="42" ry="52" transform="rotate(-15 325 325)" stroke="black" stroke-width="12" fill="white"/>
+  <ellipse cx="475" cy="325" rx="42" ry="52" transform="rotate(15 475 325)" stroke="black" stroke-width="12" fill="white"/>
+
+  <!-- Eyes -->
+  <circle cx="330" cy="325" r="24" stroke="black" stroke-width="8" fill="white"/>
+  <circle cx="338" cy="318" r="10" stroke="black" stroke-width="4" fill="black"/>
+  <circle cx="323" cy="333" r="5" stroke="black" stroke-width="2" fill="black"/>
+
+  <circle cx="470" cy="325" r="24" stroke="black" stroke-width="8" fill="white"/>
+  <circle cx="462" cy="318" r="10" stroke="black" stroke-width="4" fill="black"/>
+  <circle cx="477" cy="333" r="5" stroke="black" stroke-width="2" fill="black"/>
+
+  <!-- Nose & Mouth -->
+  <path d="M380,375 Q400,360 420,375 Q400,400 380,375 Z" stroke="black" stroke-width="12" fill="white"/>
+  <path d="M400,392 L400,412" stroke="black" stroke-width="10" stroke-linecap="round"/>
+  <path d="M400,412 Q365,430 350,405" stroke="black" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M400,412 Q435,430 450,405" stroke="black" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+  <!-- Bamboo Held in Paw -->
+  <path d="M330,550 L470,430" stroke="black" stroke-width="18" stroke-linecap="round"/>
+  <path d="M380,505 L395,492 M430,465 L445,452" stroke="white" stroke-width="8"/>
+  <path d="M465,435 Q500,400 520,410 Q490,435 465,435" stroke="black" stroke-width="8" fill="white"/>
+  <path d="M470,425 Q485,380 505,385 Q490,410 470,425" stroke="black" stroke-width="8" fill="white"/>
+
+  <!-- Front Paws (Arms) -->
+  <path d="M230,470 Q280,480 340,530 Q330,570 290,560 Q240,540 220,490 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+  <path d="M570,470 Q520,470 460,490 Q465,540 500,540 Q550,530 580,480 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+</svg>

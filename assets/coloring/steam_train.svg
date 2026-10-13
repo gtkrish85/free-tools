@@ -1,0 +1,96 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="white"/>
+
+  <!-- Steam Puffs / Clouds from Smokestack -->
+  <path d="M520,180 Q530,130 580,120 Q630,100 660,140 Q700,150 710,190 Q690,240 640,240 Q580,250 540,220 Z" stroke="black" stroke-width="12" fill="white"/>
+  <path d="M430,220 Q440,170 480,165 Q520,150 540,180 Q560,220 520,240 Q470,260 440,240 Z" stroke="black" stroke-width="10" fill="white"/>
+  <circle cx="390" cy="260" r="32" stroke="black" stroke-width="10" fill="white"/>
+  <circle cx="360" cy="285" r="22" stroke="black" stroke-width="8" fill="white"/>
+
+  <!-- Train Tracks -->
+  <!-- Top & Bottom Rails -->
+  <line x1="50" y1="680" x2="750" y2="680" stroke="black" stroke-width="14" stroke-linecap="round"/>
+  <line x1="50" y1="720" x2="750" y2="720" stroke="black" stroke-width="14" stroke-linecap="round"/>
+  <!-- Track Ties / Sleepers -->
+  <line x1="80" y1="670" x2="80" y2="730" stroke="black" stroke-width="12"/>
+  <line x1="160" y1="670" x2="160" y2="730" stroke="black" stroke-width="12"/>
+  <line x1="240" y1="670" x2="240" y2="730" stroke="black" stroke-width="12"/>
+  <line x1="320" y1="670" x2="320" y2="730" stroke="black" stroke-width="12"/>
+  <line x1="400" y1="670" x2="400" y2="730" stroke="black" stroke-width="12"/>
+  <line x1="480" y1="670" x2="480" y2="730" stroke="black" stroke-width="12"/>
+  <line x1="560" y1="670" x2="560" y2="730" stroke="black" stroke-width="12"/>
+  <line x1="640" y1="670" x2="640" y2="730" stroke="black" stroke-width="12"/>
+  <line x1="720" y1="670" x2="720" y2="730" stroke="black" stroke-width="12"/>
+
+  <!-- Train Body -->
+  <!-- Cowcatcher (Front grill) -->
+  <path d="M570,640 L670,640 L610,540 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+  <line x1="590" y1="640" x2="600" y2="560" stroke="black" stroke-width="8"/>
+  <line x1="615" y1="640" x2="605" y2="550" stroke="black" stroke-width="8"/>
+  <line x1="640" y1="640" x2="615" y2="560" stroke="black" stroke-width="8"/>
+
+  <!-- Boiler Cylinder (Front Main Body) -->
+  <rect x="300" y="380" width="280" height="180" rx="20" stroke="black" stroke-width="16" fill="white"/>
+  <line x1="400" y1="380" x2="400" y2="560" stroke="black" stroke-width="10"/>
+  <line x1="500" y1="380" x2="500" y2="560" stroke="black" stroke-width="10"/>
+
+  <!-- Front Headlight -->
+  <path d="M580,420 L630,410 L630,470 L580,460 Z" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+  <ellipse cx="630" cy="440" rx="8" ry="25" stroke="black" stroke-width="8" fill="white"/>
+  <!-- Light beam rays -->
+  <line x1="650" y1="420" x2="700" y2="400" stroke="black" stroke-width="6" stroke-linecap="round"/>
+  <line x1="655" y1="440" x2="710" y2="440" stroke="black" stroke-width="6" stroke-linecap="round"/>
+  <line x1="650" y1="460" x2="700" y2="480" stroke="black" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Smokestack -->
+  <path d="M320,380 L300,280 L380,280 L360,380 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+  <ellipse cx="340" cy="280" rx="40" ry="12" stroke="black" stroke-width="10" fill="white"/>
+
+  <!-- Steam Dome / Whistle -->
+  <path d="M440,380 C440,330 480,330 480,380 Z" stroke="black" stroke-width="12" fill="white"/>
+  <rect x="520" y="350" width="16" height="30" stroke="black" stroke-width="8" fill="white"/>
+  <circle cx="528" cy="345" r="10" stroke="black" stroke-width="8" fill="white"/>
+
+  <!-- Engineer's Cabin -->
+  <rect x="130" y="300" width="180" height="260" rx="10" stroke="black" stroke-width="16" fill="white"/>
+  <!-- Cabin Curved Roof -->
+  <path d="M110,300 Q220,270 330,300" stroke="black" stroke-width="16" fill="white" stroke-linecap="round"/>
+  <!-- Cabin Window (Arched) -->
+  <path d="M160,380 C160,340 240,340 240,380 L240,430 L160,430 Z" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+  <line x1="200" y1="350" x2="200" y2="430" stroke="black" stroke-width="8"/>
+  <line x1="160" y1="390" x2="240" y2="390" stroke="black" stroke-width="8"/>
+
+  <!-- Chassis / Base Platform -->
+  <rect x="110" y="550" width="480" height="30" rx="5" stroke="black" stroke-width="14" fill="white"/>
+
+  <!-- Wheels -->
+  <!-- Big Drive Wheel (Cabin side) -->
+  <circle cx="210" cy="620" r="65" stroke="black" stroke-width="16" fill="white"/>
+  <circle cx="210" cy="620" r="45" stroke="black" stroke-width="8" fill="none"/>
+  <circle cx="210" cy="620" r="18" stroke="black" stroke-width="8" fill="white"/>
+  <!-- Spokes -->
+  <line x1="210" y1="555" x2="210" y2="685" stroke="black" stroke-width="6"/>
+  <line x1="145" y1="620" x2="275" y2="620" stroke="black" stroke-width="6"/>
+  <line x1="165" y1="575" x2="255" y2="665" stroke="black" stroke-width="6"/>
+  <line x1="165" y1="665" x2="255" y2="575" stroke="black" stroke-width="6"/>
+
+  <!-- Middle Wheel -->
+  <circle cx="360" cy="635" r="50" stroke="black" stroke-width="14" fill="white"/>
+  <circle cx="360" cy="635" r="32" stroke="black" stroke-width="6" fill="none"/>
+  <circle cx="360" cy="635" r="14" stroke="black" stroke-width="6" fill="white"/>
+  <line x1="360" y1="585" x2="360" y2="685" stroke="black" stroke-width="5"/>
+  <line x1="310" y1="635" x2="410" y2="635" stroke="black" stroke-width="5"/>
+
+  <!-- Front Wheel -->
+  <circle cx="490" cy="635" r="50" stroke="black" stroke-width="14" fill="white"/>
+  <circle cx="490" cy="635" r="32" stroke="black" stroke-width="6" fill="none"/>
+  <circle cx="490" cy="635" r="14" stroke="black" stroke-width="6" fill="white"/>
+  <line x1="490" y1="585" x2="490" y2="685" stroke="black" stroke-width="5"/>
+  <line x1="440" y1="635" x2="540" y2="635" stroke="black" stroke-width="5"/>
+
+  <!-- Drive Piston Connecting Rod -->
+  <rect x="210" y="612" width="280" height="16" rx="8" stroke="black" stroke-width="10" fill="white"/>
+  <circle cx="210" cy="620" r="8" fill="black"/>
+  <circle cx="360" cy="620" r="8" fill="black"/>
+  <circle cx="490" cy="620" r="8" fill="black"/>
+</svg>

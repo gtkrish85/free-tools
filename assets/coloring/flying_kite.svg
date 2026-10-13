@@ -1,0 +1,110 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="white"/>
+
+  <!-- Smiling Sun in Top Left -->
+  <g transform="translate(130, 130)">
+    <circle cx="0" cy="0" r="60" stroke="black" stroke-width="14" fill="white"/>
+    <!-- Sun face -->
+    <circle cx="-18" cy="-10" r="7" fill="black"/>
+    <circle cx="18" cy="-10" r="7" fill="black"/>
+    <path d="M-22,12 Q0,32 22,12" stroke="black" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- Sun Rays -->
+    <line x1="0" y1="-85" x2="0" y2="-115" stroke="black" stroke-width="12" stroke-linecap="round"/>
+    <line x1="0" y1="85" x2="0" y2="115" stroke="black" stroke-width="12" stroke-linecap="round"/>
+    <line x1="-85" y1="0" x2="-115" y2="0" stroke="black" stroke-width="12" stroke-linecap="round"/>
+    <line x1="85" y1="0" x2="115" y2="0" stroke="black" stroke-width="12" stroke-linecap="round"/>
+    <line x1="-60" y1="-60" x2="-82" y2="-82" stroke="black" stroke-width="12" stroke-linecap="round"/>
+    <line x1="60" y1="-60" x2="82" y2="-82" stroke="black" stroke-width="12" stroke-linecap="round"/>
+    <line x1="-60" y1="60" x2="-82" y2="82" stroke="black" stroke-width="12" stroke-linecap="round"/>
+    <line x1="60" y1="60" x2="82" y2="82" stroke="black" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- Puffy Clouds in Sky -->
+  <path d="M260,200 Q280,160 320,170 Q350,140 390,160 Q430,150 440,190 Q470,210 450,240 Q400,250 280,240 Q250,220 260,200 Z" stroke="black" stroke-width="10" fill="white"/>
+  <path d="M60,380 Q80,340 120,350 Q150,320 190,340 Q230,330 240,370 Q270,390 250,420 Q200,430 80,420 Q50,400 60,380 Z" stroke="black" stroke-width="10" fill="white"/>
+
+  <!-- Rolling Green Hill at Bottom -->
+  <path d="M0,700 Q300,640 500,670 T800,660 L800,800 L0,800 Z" stroke="black" stroke-width="14" fill="white"/>
+  <!-- Grass tufts -->
+  <path d="M120,680 L110,640 L130,675 L145,635 L155,680" stroke="black" stroke-width="8" fill="none" stroke-linejoin="round"/>
+  <path d="M420,670 L410,630 L430,665 L445,625 L455,670" stroke="black" stroke-width="8" fill="none" stroke-linejoin="round"/>
+
+  <!-- Wind Swirl Breeze Lines -->
+  <path d="M180,490 Q280,450 340,490 T400,530" stroke="black" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M550,210 Q650,180 720,220" stroke="black" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+  <!-- Kite String spool on hill -->
+  <g transform="translate(200, 640)">
+    <line x1="-30" y1="0" x2="30" y2="0" stroke="black" stroke-width="14" stroke-linecap="round"/>
+    <ellipse cx="-20" cy="0" rx="10" ry="25" stroke="black" stroke-width="8" fill="white"/>
+    <ellipse cx="20" cy="0" rx="10" ry="25" stroke="black" stroke-width="8" fill="white"/>
+    <!-- String spool thread -->
+    <rect x="-18" y="-18" width="36" height="36" rx="6" stroke="black" stroke-width="8" fill="white"/>
+  </g>
+
+  <!-- Flowing Kite String -->
+  <path d="M200,625 Q320,540 400,420 Q440,360 480,260" stroke="black" stroke-width="8" fill="none"/>
+
+  <!-- Kite Diamond Body -->
+  <!-- Outer Diamond (Rotated & Tilted) -->
+  <g transform="translate(520, 200) rotate(18)">
+    <!-- 4 Diamond Sections -->
+    <!-- Top-Left -->
+    <path d="M0,-160 L-130,0 L0,0 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+    <!-- Top-Right -->
+    <path d="M0,-160 L130,0 L0,0 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+    <!-- Bottom-Left -->
+    <path d="M0,0 L-130,0 L0,200 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+    <!-- Bottom-Right -->
+    <path d="M0,0 L130,0 L0,200 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+
+    <!-- Cute patterns inside the sections to color -->
+    <circle cx="-45" cy="-55" r="18" stroke="black" stroke-width="8" fill="white"/>
+    <circle cx="45" cy="-55" r="18" stroke="black" stroke-width="8" fill="white"/>
+    <path d="M-55,60 L-35,100 L-15,60" stroke="black" stroke-width="8" fill="none"/>
+    <path d="M55,60 L35,100 L15,60" stroke="black" stroke-width="8" fill="none"/>
+    
+    <!-- Central Spars -->
+    <line x1="0" y1="-160" x2="0" y2="200" stroke="black" stroke-width="12"/>
+    <line x1="-130" y1="0" x2="130" y2="0" stroke="black" stroke-width="12"/>
+  </g>
+
+  <!-- Flowing Ribbon Tail from Kite Bottom Tip -->
+  <path d="M460,390 Q540,430 480,500 T580,620 T520,720" stroke="black" stroke-width="10" fill="none"/>
+
+  <!-- Tail Bow Ties -->
+  <!-- Bow 1 -->
+  <g transform="translate(490, 420) rotate(25)">
+    <polygon points="0,0 -30,-18 -30,18" stroke="black" stroke-width="8" fill="white"/>
+    <polygon points="0,0 30,-18 30,18" stroke="black" stroke-width="8" fill="white"/>
+    <circle cx="0" cy="0" r="7" stroke="black" stroke-width="6" fill="white"/>
+  </g>
+
+  <!-- Bow 2 -->
+  <g transform="translate(500, 470) rotate(-35)">
+    <polygon points="0,0 -30,-18 -30,18" stroke="black" stroke-width="8" fill="white"/>
+    <polygon points="0,0 30,-18 30,18" stroke="black" stroke-width="8" fill="white"/>
+    <circle cx="0" cy="0" r="7" stroke="black" stroke-width="6" fill="white"/>
+  </g>
+
+  <!-- Bow 3 -->
+  <g transform="translate(530, 545) rotate(40)">
+    <polygon points="0,0 -30,-18 -30,18" stroke="black" stroke-width="8" fill="white"/>
+    <polygon points="0,0 30,-18 30,18" stroke="black" stroke-width="8" fill="white"/>
+    <circle cx="0" cy="0" r="7" stroke="black" stroke-width="6" fill="white"/>
+  </g>
+
+  <!-- Bow 4 -->
+  <g transform="translate(575, 620) rotate(-15)">
+    <polygon points="0,0 -30,-18 -30,18" stroke="black" stroke-width="8" fill="white"/>
+    <polygon points="0,0 30,-18 30,18" stroke="black" stroke-width="8" fill="white"/>
+    <circle cx="0" cy="0" r="7" stroke="black" stroke-width="6" fill="white"/>
+  </g>
+
+  <!-- Bow 5 -->
+  <g transform="translate(530, 690) rotate(30)">
+    <polygon points="0,0 -30,-18 -30,18" stroke="black" stroke-width="8" fill="white"/>
+    <polygon points="0,0 30,-18 30,18" stroke="black" stroke-width="8" fill="white"/>
+    <circle cx="0" cy="0" r="7" stroke="black" stroke-width="6" fill="white"/>
+  </g>
+</svg>

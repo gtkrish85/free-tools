@@ -1,0 +1,86 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="white"/>
+
+  <!-- Clouds -->
+  <path d="M100,120 Q120,80 160,90 Q190,60 230,80 Q270,70 280,110 Q310,130 290,160 Q230,170 120,160 Q90,140 100,120 Z" stroke="black" stroke-width="10" fill="white"/>
+  <path d="M600,100 Q620,70 650,80 Q680,60 710,80 Q740,70 750,100 Q770,120 750,150 Q700,160 620,150 Q590,130 600,100 Z" stroke="black" stroke-width="10" fill="white"/>
+
+  <!-- Ocean Waves (Background layer) -->
+  <path d="M0,660 Q80,610 160,660 T320,660 T480,660 T640,660 T800,660" stroke="black" stroke-width="12" fill="none"/>
+
+  <!-- Ship Hull -->
+  <!-- Bowsprit pole extending from front -->
+  <path d="M620,490 L750,420 L730,440 L620,510 Z" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+
+  <!-- Main Hull Body -->
+  <path d="M120,460 L180,640 Q400,680 620,530 L660,470 L200,470 L120,460 Z" stroke="black" stroke-width="16" fill="white" stroke-linejoin="round"/>
+  
+  <!-- Wood Plank Horizontal Lines on Hull -->
+  <path d="M140,510 Q380,550 635,495" stroke="black" stroke-width="10" fill="none"/>
+  <path d="M160,560 Q380,600 610,530" stroke="black" stroke-width="10" fill="none"/>
+  <path d="M175,610 Q380,640 560,570" stroke="black" stroke-width="10" fill="none"/>
+
+  <!-- Portholes (Cannon Windows) -->
+  <circle cx="260" cy="535" r="22" stroke="black" stroke-width="10" fill="white"/>
+  <circle cx="260" cy="535" r="12" stroke="black" stroke-width="6" fill="none"/>
+
+  <circle cx="360" cy="545" r="22" stroke="black" stroke-width="10" fill="white"/>
+  <circle cx="360" cy="545" r="12" stroke="black" stroke-width="6" fill="none"/>
+
+  <circle cx="460" cy="540" r="22" stroke="black" stroke-width="10" fill="white"/>
+  <circle cx="460" cy="540" r="12" stroke="black" stroke-width="6" fill="none"/>
+
+  <!-- Anchor Hanging from Bow -->
+  <path d="M570,510 L560,580" stroke="black" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="560" cy="580" r="10" stroke="black" stroke-width="6" fill="white"/>
+  <path d="M560,590 L560,630" stroke="black" stroke-width="8"/>
+  <path d="M545,605 H575" stroke="black" stroke-width="8"/>
+  <path d="M530,620 Q560,650 590,620" stroke="black" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+  <!-- Ship Stern Cabin / Railing -->
+  <path d="M140,460 L140,410 L220,410 L220,470" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+  <line x1="160" y1="410" x2="160" y2="460" stroke="black" stroke-width="8"/>
+  <line x1="185" y1="410" x2="185" y2="460" stroke="black" stroke-width="8"/>
+  <line x1="210" y1="410" x2="210" y2="460" stroke="black" stroke-width="8"/>
+
+  <!-- Masts -->
+  <!-- Main Mast (Center) -->
+  <line x1="410" y1="470" x2="410" y2="150" stroke="black" stroke-width="16" stroke-linecap="round"/>
+  <!-- Fore Mast (Front) -->
+  <line x1="560" y1="480" x2="560" y2="230" stroke="black" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Crow's Nest on Main Mast -->
+  <path d="M380,220 L370,170 H450 L440,220 Z" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+  <line x1="395" y1="170" x2="395" y2="220" stroke="black" stroke-width="6"/>
+  <line x1="425" y1="170" x2="425" y2="220" stroke="black" stroke-width="6"/>
+
+  <!-- Pirate Flag (Jolly Roger) atop Main Mast -->
+  <path d="M410,150 L490,150 L460,180 L490,210 L410,210 Z" stroke="black" stroke-width="10" fill="white" stroke-linejoin="round"/>
+  <!-- Skull on Flag -->
+  <circle cx="440" cy="175" r="12" stroke="black" stroke-width="5" fill="white"/>
+  <circle cx="436" cy="173" r="2.5" fill="black"/>
+  <circle cx="444" cy="173" r="2.5" fill="black"/>
+  <!-- Crossbones -->
+  <line x1="428" y1="190" x2="452" y2="190" stroke="black" stroke-width="4"/>
+
+  <!-- Main Sail (Curved / Billowing) -->
+  <path d="M310,250 Q410,230 510,250 Q490,340 500,430 Q410,400 320,430 Q330,340 310,250 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+  <!-- Sail Crease Lines -->
+  <path d="M370,245 Q380,335 375,420" stroke="black" stroke-width="8" fill="none"/>
+  <path d="M450,245 Q440,335 445,415" stroke="black" stroke-width="8" fill="none"/>
+
+  <!-- Fore Sail (Front Sail) -->
+  <path d="M520,310 Q580,290 640,310 Q630,370 635,440 Q580,420 525,440 Q530,375 520,310 Z" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+  <path d="M575,305 Q580,365 580,430" stroke="black" stroke-width="7" fill="none"/>
+
+  <!-- Rigging Ropes -->
+  <path d="M410,170 L240,470" stroke="black" stroke-width="6"/>
+  <path d="M410,170 L580,470" stroke="black" stroke-width="6"/>
+
+  <!-- Foreground Ocean Waves (splashes and swirls) -->
+  <path d="M0,710 Q100,650 200,710 T400,710 T600,710 T800,710 L800,800 L0,800 Z" stroke="black" stroke-width="16" fill="white"/>
+  <!-- Wave crests & foam spirals -->
+  <path d="M180,690 Q220,660 250,700" stroke="black" stroke-width="8" fill="none"/>
+  <path d="M380,690 Q420,660 450,700" stroke="black" stroke-width="8" fill="none"/>
+  <path d="M580,690 Q620,660 650,700" stroke="black" stroke-width="8" fill="none"/>
+</svg>
