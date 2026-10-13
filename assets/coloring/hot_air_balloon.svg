@@ -1,0 +1,60 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="white"/>
+
+  <!-- Mountain Peaks in Background -->
+  <polygon points="50,750 250,520 450,750" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+  <polygon points="250,520 200,580 230,570 250,600 270,570 300,580" stroke="black" stroke-width="8" fill="none"/>
+
+  <polygon points="350,750 550,480 750,750" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+  <polygon points="550,480 500,545 530,535 550,565 570,535 600,545" stroke="black" stroke-width="8" fill="none"/>
+
+  <!-- Fluffy Floating Clouds -->
+  <path d="M80,260 Q100,220 140,230 Q170,200 210,220 Q250,210 260,250 Q290,270 270,300 Q220,310 100,300 Q70,280 80,260 Z" stroke="black" stroke-width="10" fill="white"/>
+  <path d="M580,320 Q600,280 640,290 Q670,260 710,280 Q750,270 760,310 Q790,330 770,360 Q720,370 600,360 Q570,340 580,320 Z" stroke="black" stroke-width="10" fill="white"/>
+
+  <!-- Tiny Birds in Distance -->
+  <path d="M620,160 Q635,145 650,160 Q665,145 680,160" stroke="black" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M670,200 Q682,188 695,200 Q708,188 720,200" stroke="black" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+  <!-- Hot Air Balloon Rigging Ropes -->
+  <line x1="335" y1="460" x2="365" y2="530" stroke="black" stroke-width="8"/>
+  <line x1="365" y1="468" x2="385" y2="530" stroke="black" stroke-width="6"/>
+  <line x1="435" y1="468" x2="415" y2="530" stroke="black" stroke-width="6"/>
+  <line x1="465" y1="460" x2="435" y2="530" stroke="black" stroke-width="8"/>
+
+  <!-- Wicker Basket -->
+  <rect x="360" y="530" width="80" height="65" rx="10" stroke="black" stroke-width="12" fill="white"/>
+  <!-- Basket Woven Plaid Lines -->
+  <line x1="360" y1="550" x2="440" y2="550" stroke="black" stroke-width="6"/>
+  <line x1="360" y1="570" x2="440" y2="570" stroke="black" stroke-width="6"/>
+  <line x1="385" y1="530" x2="385" y2="595" stroke="black" stroke-width="6"/>
+  <line x1="415" y1="530" x2="415" y2="595" stroke="black" stroke-width="6"/>
+
+  <!-- Gas Burner Flame in Ropes -->
+  <polygon points="390,520 400,490 410,520" stroke="black" stroke-width="6" fill="white" stroke-linejoin="round"/>
+
+  <!-- Hot Air Balloon Envelope (Big Bulbous Dome) -->
+  <path d="M330,460 C260,400 200,320 200,220 C200,100 290,40 400,40 C510,40 600,100 600,220 C600,320 540,400 470,460 Z" stroke="black" stroke-width="16" fill="white" stroke-linejoin="round"/>
+
+  <!-- Balloon Bottom Rim / Collar -->
+  <rect x="330" y="450" width="140" height="20" rx="8" stroke="black" stroke-width="10" fill="white"/>
+
+  <!-- Curved Vertical Balloon Stripe Panels -->
+  <!-- Left Outer Arc -->
+  <path d="M350,450 C290,380 270,300 270,220 C270,140 330,60 400,40" stroke="black" stroke-width="10" fill="none"/>
+  <!-- Left Inner Arc -->
+  <path d="M380,450 C330,380 330,300 330,220 C330,130 360,50 400,40" stroke="black" stroke-width="10" fill="none"/>
+  <!-- Right Inner Arc -->
+  <path d="M420,450 C470,380 470,300 470,220 C470,130 440,50 400,40" stroke="black" stroke-width="10" fill="none"/>
+  <!-- Right Outer Arc -->
+  <path d="M450,450 C510,380 530,300 530,220 C530,140 470,60 400,40" stroke="black" stroke-width="10" fill="none"/>
+
+  <!-- Horizontal Decorative Bunting / Swag Bands -->
+  <path d="M210,220 Q400,280 590,220" stroke="black" stroke-width="10" fill="none"/>
+  <!-- Triangle flags on banner -->
+  <polygon points="250,230 275,260 300,238" stroke="black" stroke-width="6" fill="white"/>
+  <polygon points="320,240 345,270 370,245" stroke="black" stroke-width="6" fill="white"/>
+  <polygon points="390,246 415,275 440,246" stroke="black" stroke-width="6" fill="white"/>
+  <polygon points="460,244 485,270 510,239" stroke="black" stroke-width="6" fill="white"/>
+  <polygon points="530,237 555,260 580,226" stroke="black" stroke-width="6" fill="white"/>
+</svg>

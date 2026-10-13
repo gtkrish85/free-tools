@@ -1,0 +1,76 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="white"/>
+
+  <!-- Volcano & Mountains in Background -->
+  <polygon points="100,520 250,280 400,520" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+  <path d="M220,330 Q250,350 280,330" stroke="black" stroke-width="10" fill="none"/>
+  <!-- Smoke puffs from volcano -->
+  <path d="M250,280 Q240,220 280,200 Q320,180 300,140" stroke="black" stroke-width="10" fill="none" stroke-linecap="round"/>
+
+  <!-- Prehistoric Fern / Palm Foliage -->
+  <path d="M680,680 Q620,450 670,300" stroke="black" stroke-width="12" fill="none"/>
+  <path d="M670,320 Q600,310 560,340 Q620,360 665,355" stroke="black" stroke-width="8" fill="white"/>
+  <path d="M660,380 Q580,390 550,430 Q610,430 655,410" stroke="black" stroke-width="8" fill="white"/>
+  <path d="M660,450 Q590,470 570,520 Q620,510 655,480" stroke="black" stroke-width="8" fill="white"/>
+
+  <!-- Ground -->
+  <path d="M0,680 Q250,650 500,670 T800,660 L800,800 L0,800 Z" stroke="black" stroke-width="14" fill="white"/>
+
+  <!-- Cracked Dino Egg Shell on Left -->
+  <path d="M120,680 C80,680 70,570 120,530 C130,550 145,540 155,565 C165,540 180,555 190,535 C230,580 220,680 180,680 Z" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+  <circle cx="140" cy="620" r="14" stroke="black" stroke-width="6" fill="none"/>
+  <circle cx="170" cy="640" r="10" stroke="black" stroke-width="6" fill="none"/>
+
+  <!-- Cute Dinosaur -->
+  <!-- Long Tail -->
+  <path d="M240,550 C160,560 120,460 80,480 C110,540 180,640 290,620 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+  
+  <!-- Back Spines / Plates -->
+  <path d="M210,500 L200,460 L230,485 Z" stroke="black" stroke-width="10" fill="white" stroke-linejoin="round"/>
+  <path d="M250,460 L245,415 L275,445 Z" stroke="black" stroke-width="10" fill="white" stroke-linejoin="round"/>
+  <path d="M300,425 L300,375 L330,410 Z" stroke="black" stroke-width="10" fill="white" stroke-linejoin="round"/>
+  <path d="M360,395 L370,345 L395,385 Z" stroke="black" stroke-width="10" fill="white" stroke-linejoin="round"/>
+
+  <!-- Chubby Body -->
+  <ellipse cx="380" cy="520" rx="150" ry="120" stroke="black" stroke-width="15" fill="white"/>
+  <!-- Belly -->
+  <path d="M310,580 Q390,620 470,570" stroke="black" stroke-width="10" fill="none"/>
+
+  <!-- Hind Leg (Chubby) -->
+  <ellipse cx="310" cy="600" rx="60" ry="70" stroke="black" stroke-width="14" fill="white"/>
+  <path d="M260,650 Q310,670 350,650" stroke="black" stroke-width="12" fill="none" stroke-linecap="round"/>
+  <!-- Toes -->
+  <circle cx="275" cy="650" r="8" stroke="black" stroke-width="6" fill="white"/>
+  <circle cx="305" cy="655" r="8" stroke="black" stroke-width="6" fill="white"/>
+  <circle cx="335" cy="650" r="8" stroke="black" stroke-width="6" fill="white"/>
+
+  <!-- Front Foot -->
+  <ellipse cx="480" cy="610" rx="55" ry="60" stroke="black" stroke-width="14" fill="white"/>
+  <circle cx="455" cy="655" r="8" stroke="black" stroke-width="6" fill="white"/>
+  <circle cx="485" cy="660" r="8" stroke="black" stroke-width="6" fill="white"/>
+  <circle cx="515" cy="655" r="8" stroke="black" stroke-width="6" fill="white"/>
+
+  <!-- Neck & Head -->
+  <path d="M440,460 C460,380 470,300 480,240 C520,220 580,230 620,280 C630,340 580,380 500,380 C480,420 465,470 450,510" stroke="black" stroke-width="15" fill="white" stroke-linejoin="round"/>
+
+  <!-- Friendly Face -->
+  <!-- Big Eye -->
+  <circle cx="540" cy="280" r="26" stroke="black" stroke-width="10" fill="white"/>
+  <circle cx="546" cy="276" r="12" fill="black"/>
+  <circle cx="538" cy="270" r="5" fill="white"/>
+
+  <!-- Nostril -->
+  <circle cx="600" cy="290" r="4" fill="black"/>
+
+  <!-- Big Smile -->
+  <path d="M520,335 Q570,365 605,325" stroke="black" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <path d="M515,325 Q520,335 525,345" stroke="black" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+  <!-- Cute Cheek Rosy Spot -->
+  <ellipse cx="515" cy="315" rx="14" ry="8" stroke="black" stroke-width="5" fill="none"/>
+
+  <!-- Body Spots to Color -->
+  <circle cx="360" cy="470" r="18" stroke="black" stroke-width="8" fill="none"/>
+  <circle cx="420" cy="450" r="14" stroke="black" stroke-width="7" fill="none"/>
+  <circle cx="395" cy="530" r="22" stroke="black" stroke-width="8" fill="none"/>
+</svg>

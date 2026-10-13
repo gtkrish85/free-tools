@@ -1,0 +1,60 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="white"/>
+
+  <!-- Clouds -->
+  <path d="M80,180 Q100,140 140,150 Q170,120 210,140 Q250,130 260,170 Q290,190 270,220 Q220,230 100,220 Q70,200 80,180 Z" stroke="black" stroke-width="10" fill="white"/>
+  <path d="M580,140 Q600,100 640,110 Q670,80 710,100 Q750,90 760,130 Q790,150 770,180 Q720,190 600,180 Q570,160 580,140 Z" stroke="black" stroke-width="10" fill="white"/>
+
+  <!-- Stars in the magical sky -->
+  <polygon points="180,90 185,105 200,105 188,115 192,130 180,120 168,130 172,115 160,105 175,105" stroke="black" stroke-width="5" fill="white"/>
+  <polygon points="620,60 625,75 640,75 628,85 632,100 620,90 608,100 612,85 600,75 615,75" stroke="black" stroke-width="5" fill="white"/>
+  <polygon points="400,80 405,95 420,95 408,105 412,120 400,110 388,120 392,105 380,95 395,95" stroke="black" stroke-width="5" fill="white"/>
+
+  <!-- Hill & Moat -->
+  <path d="M0,660 Q400,580 800,660 L800,800 L0,800 Z" stroke="black" stroke-width="14" fill="white"/>
+
+  <!-- Castle Stone Walls -->
+  <!-- Main Center Wall -->
+  <rect x="260" y="400" width="280" height="230" stroke="black" stroke-width="14" fill="white"/>
+  <!-- Battlements on Center Wall -->
+  <path d="M260,400 L260,370 H300 V400 H330 V370 H370 V400 H430 V370 H470 V400 H500 V370 H540 V400" stroke="black" stroke-width="12" fill="white" stroke-linejoin="round"/>
+
+  <!-- Central Tall Spire / Keep -->
+  <rect x="340" y="240" width="120" height="140" stroke="black" stroke-width="14" fill="white"/>
+  <!-- Spire Roof Cone -->
+  <polygon points="325,240 400,110 475,240" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+  <!-- Flag atop Center Spire -->
+  <line x1="400" y1="110" x2="400" y2="60" stroke="black" stroke-width="8" stroke-linecap="round"/>
+  <polygon points="400,60 460,75 400,90" stroke="black" stroke-width="8" fill="white" stroke-linejoin="round"/>
+  <!-- Center Spire Window (Arched) -->
+  <path d="M380,310 C380,280 420,280 420,310 L420,340 L380,340 Z" stroke="black" stroke-width="8" fill="white" stroke-linejoin="round"/>
+
+  <!-- Left Tower -->
+  <rect x="160" y="320" width="100" height="320" stroke="black" stroke-width="14" fill="white"/>
+  <polygon points="145,320 210,180 275,320" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+  <line x1="210" y1="180" x2="210" y2="135" stroke="black" stroke-width="8"/>
+  <polygon points="210,135 260,150 210,165" stroke="black" stroke-width="8" fill="white" stroke-linejoin="round"/>
+  <path d="M195,400 C195,380 225,380 225,400 L225,430 L195,430 Z" stroke="black" stroke-width="8" fill="white"/>
+
+  <!-- Right Tower -->
+  <rect x="540" y="320" width="100" height="320" stroke="black" stroke-width="14" fill="white"/>
+  <polygon points="525,320 590,180 655,320" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+  <line x1="590" y1="180" x2="590" y2="135" stroke="black" stroke-width="8"/>
+  <polygon points="590,135 640,150 590,165" stroke="black" stroke-width="8" fill="white" stroke-linejoin="round"/>
+  <path d="M575,400 C575,380 605,380 605,400 L605,430 L575,430 Z" stroke="black" stroke-width="8" fill="white"/>
+
+  <!-- Main Castle Gate (Grand Arch) -->
+  <path d="M340,630 L340,510 C340,440 460,440 460,510 L460,630 Z" stroke="black" stroke-width="14" fill="white" stroke-linejoin="round"/>
+  <line x1="400" y1="460" x2="400" y2="630" stroke="black" stroke-width="10"/>
+  <!-- Iron Studs on Gate Doors -->
+  <circle cx="370" cy="530" r="6" stroke="black" stroke-width="4" fill="white"/>
+  <circle cx="370" cy="580" r="6" stroke="black" stroke-width="4" fill="white"/>
+  <circle cx="430" cy="530" r="6" stroke="black" stroke-width="4" fill="white"/>
+  <circle cx="430" cy="580" r="6" stroke="black" stroke-width="4" fill="white"/>
+
+  <!-- Stone Wall Brick Patterns -->
+  <rect x="280" y="420" width="35" height="15" rx="3" stroke="black" stroke-width="5" fill="none"/>
+  <rect x="470" y="440" width="35" height="15" rx="3" stroke="black" stroke-width="5" fill="none"/>
+  <rect x="290" y="520" width="35" height="15" rx="3" stroke="black" stroke-width="5" fill="none"/>
+  <rect x="480" y="540" width="35" height="15" rx="3" stroke="black" stroke-width="5" fill="none"/>
+</svg>
